@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080912">
+<title>Xionara — Seleksi Marga</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --purple:#a78bfa;
+  --blue:#7dd3fc;
+  --glass:rgba(255,255,255,.07);
+  --stroke:rgba(255,255,255,.14);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  min-height:100vh;
+  font-family:Inter,sans-serif;
+  color:white;
+  background:#080912;
+  overflow-x:hidden;
+}
+
+#bg {
+  position:fixed;
+  inset:-10%;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 15% 15%,#44286b,transparent 42%),
+    radial-gradient(ellipse at 90% 65%,#163c60,transparent 40%),
+    radial-gradient(ellipse at 50% 100%,#231b43,transparent 50%),
+    #080912;
+  animation:bgmove 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgmove {
+  to {filter:hue-rotate(20deg);transform:scale(1.06)}
+}
+
+#particles {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.glass {
+  background:rgba(255,255,255,.055);
+  border:1px solid var(--stroke);
+  backdrop-filter:blur(28px) saturate(150%);
+  -webkit-backdrop-filter:blur(28px) saturate(150%);
+  box-shadow:inset 0 1px #ffffff12,0 30px 80px #0003;
+}
+
+nav {
+  width:min(1100px,92%);
+  margin:auto;
+  padding:25px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:4px;
+}
+
+.logo span {
+  color:var(--purple);
+}
+
+.online {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  color:#a5a6bc;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.online i {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#6effbd;
+  box-shadow:0 0 15px #6effbd;
+}
+
+main {
+  width:min(1100px,92%);
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
+  min-height:80vh;
+  padding:35px 0 75px;
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:4px;
+  color:#c4b5fd;
+  font-weight:700;
+  margin-bottom:22px;
+}
+
+h1 {
+  font-size:clamp(45px,6vw,78px);
+  line-height:.98;
+  letter-spacing:-4px;
+  font-weight:900;
+}
+
+h1 span {
+  background:linear-gradient(110deg,#c4b5fd,#7dd3fc,#e9b5ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.desc {
+  color:#9d9fb7;
+  font-size:13px;
+  line-height:1.9;
+  margin-top:24px;
+  max-width:390px;
+}
+
+.panel {
+  margin-top:32px;
+  padding:23px;
+  border-radius:24px;
+}
+
+label {
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#b6b6ca;
+  margin-bottom:12px;
+}
+
+input {
+  width:100%;
+  border:1px solid #ffffff20;
+  border-radius:14px;
+  padding:16px;
+  background:#ffffff08;
+  color:white;
+  outline:none;
+  transition:.3s;
+}
+
+input:focus {
+  border-color:#a78bfa;
+  box-shadow:0 0 25px #a78bfa22;
+}
+
+input::placeholder {
+  color:#72748e;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.primary {
+  margin-top:15px;
+  width:100%;
+  padding:17px;
+  border:none;
+  border-radius:14px;
+  color:#11111d;
+  background:linear-gradient(110deg,#c4b5fd,#7dd3fc);
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:1px;
+  box-shadow:0 8px 30px #8b5cf633;
+}
+
+.primary:hover {
+  transform:translateY(-3px);
+  box-shadow:0 15px 40px #8b5cf644;
+}
+
+.primary:active {
+  transform:scale(.97);
+}
+
+.primary:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.disclaimer {
+  color:#72748e;
+  text-align:center;
+  font-size:10px;
+  margin-top:15px;
+}
+
+/* KARTU IDENTITAS */
+
+.card-area {
+  perspective:1200px;
+}
+
+.idcard {
+  position:relative;
+  width:100%;
+  aspect-ratio:1.58;
+  overflow:hidden;
+  border-radius:27px;
+  padding:27px;
+  background:
+    radial-gradient(circle at 85% 10%,#a78bfa35,transparent 40%),
+    radial-gradient(circle at 10% 100%,#7dd3fc25,transparent 45%),
+    linear-gradient(140deg,#27223c,#101625 60%,#202b40);
+  border:1px solid #ffffff2c;
+  box-shadow:0 35px 100px #0008,inset 0 1px #ffffff22;
+  transform-style:preserve-3d;
+  transition:transform .15s;
+}
+
+.idcard::before {
+  content:"";
+  position:absolute;
+  inset:-100%;
+  background:linear-gradient(
+    120deg,
+    transparent 43%,
+    #ffffff05 48%,
+    #ffffff27 50%,
+    #ffffff06 52%,
+    transparent 58%
+  );
+  transform:rotate(25deg);
+  animation:shine 7s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes shine {
+  to {transform:translateX(100%) rotate(25deg)}
+}
+
+.card-top,.card-body,.card-bottom {
+  position:relative;
+  z-index:2;
+}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.card-brand {
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:4px;
+}
+
+.card-brand small {
+  display:block;
+  font-size:8px;
+  color:#999bb5;
+  margin-top:5px;
+  letter-spacing:2px;
+}
+
+.chip {
+  width:37px;
+  height:28px;
+  border-radius:7px;
+  border:1px solid #ffffff45;
+  background:linear-gradient(135deg,#ffffff2a,#ffffff06);
+}
+
+.card-body {
+  margin-top:37px;
+}
+
+.card-label {
+  font-size:9px;
+  color:#9fa1b9;
+  letter-spacing:3px;
+}
+
+.marga {
+  font-size:clamp(25px,4vw,45px);
+  font-weight:900;
+  letter-spacing:-1px;
+  margin-top:8px;
+  background:linear-gradient(100deg,#fff,#c4b5fd,#7dd3fc);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.nickname {
+  color:#c4b5fd;
+  font-size:12px;
+  margin-top:7px;
+}
+
+.card-bottom {
+  position:absolute;
+  left:27px;
+  right:27px;
+  bottom:24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+}
+
+.id-number {
+  font-size:9px;
+  color:#a3a5bd;
+  letter-spacing:2px;
+}
+
+.rarity {
+  font-size:9px;
+  letter-spacing:1px;
+  font-weight:800;
+  border:1px solid #ffffff25;
+  background:#ffffff10;
+  padding:8px 11px;
+  border-radius:30px;
+}
+
+.card-actions {
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+}
+
+.card-actions button {
+  flex:1;
+  padding:13px;
+  color:white;
+  background:#ffffff09;
+  border:1px solid #ffffff20;
+  border-radius:13px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.card-actions button:hover {
+  background:#ffffff17;
+  transform:translateY(-2px);
+}
+
+.hint {
+  text-align:center;
+  color:#74758f;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:20px;
+}
+
+.reveal {
+  animation:reveal .8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes reveal {
+  0% {opacity:0;transform:translateY(30px) scale(.9) rotateX(10deg)}
+  70% {opacity:1;transform:translateY(-5px) scale(1.02)}
+  100% {opacity:1;transform:translateY(0) scale(1)}
+}
+
+.legendary {
+  border-color:#ffe39b88;
+  box-shadow:0 0 50px #ffdb7b22,0 35px 100px #0008;
+}
+
+.legendary .rarity {
+  color:#ffe49a;
+  border-color:#f7d77866;
+  background:#f6c74b16;
+}
+
+.epic .rarity {
+  color:#d7a8ff;
+  border-color:#d7a8ff55;
+}
+
+.rare .rarity {
+  color:#7dd3fc;
+  border-color:#7dd3fc55;
+}
+
+.scan {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:linear-gradient(
+    transparent 40%,
+    #a78bfa22 50%,
+    #7dd3fc55 52%,
+    transparent 60%
+  );
+  animation:scanning 1.2s linear infinite;
+}
+
+@keyframes scanning {
+  from {transform:translateY(-100%)}
+  to {transform:translateY(100%)}
+}
+
+footer {
+  padding:25px;
+  text-align:center;
+  color:#656780;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.toast {
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translate(-50%,20px);
+  padding:14px 22px;
+  border-radius:50px;
+  background:#ffffff15;
+  border:1px solid #ffffff25;
+  backdrop-filter:blur(20px);
+  font-size:12px;
+  opacity:0;
+  transition:.3s;
+  pointer-events:none;
+  z-index:10;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:800px) {
+  main {
+    grid-template-columns:1fr;
+    gap:45px;
+    padding-top:25px;
+  }
+
+  .card-area {
+    width:100%;
+    max-width:550px;
+    margin:auto;
+  }
+
+  h1 {letter-spacing:-2px}
+
+  .idcard {padding:22px}
+  .card-body {margin-top:25px}
+
+  .card-bottom {
+    left:22px;
+    right:22px;
+    bottom:20px;
+  }
+}
+
+@media(max-width:380px) {
+  .idcard {padding:17px}
+  .card-body {margin-top:20px}
+
+  .card-bottom {
+    left:17px;
+    right:17px;
+    bottom:15px;
+  }
+
+  .card-brand {font-size:11px}
+  .marga {font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="logo">X<span>IONARA</span></div>
+  <div class="online"><i></i> SISTEM AKTIF</div>
+</nav>
+
+<main>
+
+<section>
+  <div class="eyebrow">XIONARA / SELEKSI ANGGOTA</div>
+
+  <h1>Temukan<br><span>identitasmu.</span></h1>
+
+  <p class="desc">
+    Setiap nama punya cerita. Setiap anggota punya identitas.
+    Masukkan nama panggilanmu dan biarkan sistem
+    menentukan tingkatan serta kartu anggota Xionara.
+  </p>
+
+  <div class="panel glass">
+    <label for="nickname">NAMA PANGGILAN</label>
+
+    <input id="nickname"
+      maxlength="20"
+      placeholder="Masukkan nama panggilan..."
+      autocomplete="off">
+
+    <button class="primary" id="selectBtn">
+      ✦ DAFTAR & TEMUKAN MARGA
+    </button>
+
+    <div class="disclaimer">
+      Satu nama. Satu identitas. Xionara.
+    </div>
+  </div>
+</section>
+
+<section class="card-area">
+
+  <div class="idcard" id="card">
+
+    <div class="card-top">
+      <div class="card-brand">
+        XIONARA
+        <small>KARTU ANGGOTA / 2026</small>
+      </div>
+      <div class="chip"></div>
+    </div>
+
+    <div class="card-body">
+      <div class="card-label">MARGA RESMI</div>
+      <div class="marga" id="marga">XIONARA</div>
+      <div class="nickname" id="nameResult">
+        Menunggu anggota baru...
+      </div>
+    </div>
+
+    <div class="card-bottom">
+      <div class="id-number" id="idNumber">XNR / ID — XXXXX</div>
+      <div class="rarity" id="rarity">BELUM TERDAFTAR</div>
+    </div>
+
+  </div>
+
+  <div class="hint" id="hint">
+    IDENTITASMU MENUNGGU UNTUK DITEMUKAN
+  </div>
+
+  <div class="card-actions">
+    <button id="copyBtn">SALIN IDENTITAS</button>
+    <button id="againBtn">↻ SELEKSI ULANG</button>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  XIONARA · SISTEM SELEKSI MARGA
+</footer>
+
+<div class="toast" id="toast">Identitas berhasil dibuat!</div>
+
+<script>
+
+// NOMOR ADMIN WHATSAPP
+const ADMIN = "6285782195122";
+
+const $ = id => document.getElementById(id);
+
+const ranks = [
+  {name:"INITIATE", rarity:"UMUM", cls:"", weight:40},
+  {name:"MEMBER", rarity:"UMUM", cls:"", weight:25},
+  {name:"ELITE", rarity:"LANGKA", cls:"rare", weight:18},
+  {name:"VANGUARD", rarity:"LANGKA", cls:"rare", weight:10},
+  {name:"ASCENDANT", rarity:"EPIC", cls:"epic", weight:5},
+  {name:"SOVEREIGN", rarity:"LEGENDARY", cls:"legendary", weight:2}
+];
+
+let current = null;
+let busy = false;
+
+function randomRank() {
+  const total = ranks.reduce((a,b) => a+b.weight,0);
+  let r = Math.random()*total;
+
+  for(const rank of ranks) {
+    r -= rank.weight;
+    if(r <= 0) return rank;
+  }
+
+  return ranks[0];
+}
+
+function randomID() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let result = "";
+
+  for(let i=0;i<6;i++) {
+    result += chars[Math.floor(Math.random()*chars.length)];
+  }
+
+  return result;
+}
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+
+  setTimeout(() => {
+    $("toast").classList.remove("show");
+  },2200);
+}
+
+// PENDAFTARAN DAN SELEKSI
+function selectMarga(register = false) {
+  if(busy) return;
+
+  const nickname = $("nickname").value.trim();
+
+  if(!nickname) {
+    $("nickname").focus();
+    toast("Masukkan nama panggilan dulu!");
+    return;
+  }
+
+  busy = true;
+
+  const card = $("card");
+  const btn = $("selectBtn");
+
+  // Buka tab WhatsApp saat klik langsung
+  // agar tidak diblokir popup browser.
+  let waTab = null;
+
+  if(register) {
+    waTab = window.open("about:blank","_blank");
+  }
+
+  btn.disabled = true;
+  btn.textContent = "SEDANG MEMILIH IDENTITAS...";
+
+  card.className = "idcard";
+  card.classList.add("loading");
+
+  $("hint").textContent = "SEDANG MENGANALISIS IDENTITAS...";
+  $("marga").textContent = "XIONARA";
+  $("nameResult").textContent = nickname;
+  $("idNumber").textContent = "XNR / ID — ??????";
+  $("rarity").textContent = "MEMPROSES";
+
+  const scan = document.createElement("div");
+  scan.className = "scan";
+  card.appendChild(scan);
+
+  setTimeout(() => {
+
+    const rank = randomRank();
+
+    current = {
+      nickname,
+      marga:"XIONARA",
+      rank:rank.name,
+      rarity:rank.rarity,
+      id:randomID()
+    };
+
+    card.className = "idcard " + rank.cls;
+
+    $("marga").textContent = current.marga;
+    $("nameResult").textContent = current.nickname;
+    $("idNumber").textContent = "XNR / ID — " + current.id;
+    $("rarity").textContent = current.rarity;
+    $("hint").textContent = "IDENTITAS BERHASIL DIBUAT";
+
+    card.classList.add("reveal");
+
+    scan.remove();
+
+    btn.disabled = false;
+    btn.textContent = "✦ DAFTAR & TEMUKAN MARGA";
+
+    busy = false;
+
+    if(rank.rarity === "LEGENDARY") {
+      toast("LEGENDARY BERHASIL DIDAPAT!");
+      burst();
+    } else {
+      toast("Identitas Xionara berhasil dibuat!");
+    }
+
+    // LANGSUNG MENUJU CHAT ADMIN
+    if(register) {
+      const message =
+        "Halo Admin Xionara! Saya ingin konfirmasi pendaftaran.\n\n" +
+        "Nama: " + current.nickname + "\n" +
+        "Marga: " + current.marga + "\n" +
+        "ID Anggota: " + current.id + "\n" +
+        "Rank: " + current.rank + "\n" +
+        "Rarity: " + current.rarity + "\n\n" +
+        "Mohon konfirmasi pendaftaran saya.";
+
+      const waURL =
+        "https://wa.me/" + ADMIN +
+        "?text=" + encodeURIComponent(message);
+
+      if(waTab) {
+        waTab.location.href = waURL;
+      } else {
+        window.location.href = waURL;
+      }
+    }
+
+  },1600);
+}
+
+// DAFTAR SEKALI, HUBUNGI ADMIN
+$("selectBtn").addEventListener("click",() => {
+  selectMarga(true);
+});
+
+// SELEKSI ULANG TANPA MENGIRIM PESAN ADMIN
+$("againBtn").addEventListener("click",() => {
+  selectMarga(false);
+});
+
+$("nickname").addEventListener("keydown",e => {
+  if(e.key === "Enter") selectMarga(true);
+});
+
+// SALIN IDENTITAS
+$("copyBtn").addEventListener("click",async () => {
+  if(!current) {
+    toast("Daftar dulu untuk membuat identitas!");
+    return;
+  }
+
+  const text =
+    "XIONARA\n" +
+    "Nama: " + current.nickname + "\n" +
+    "ID: " + current.id + "\n" +
+    "Rank: " + current.rank + "\n" +
+    "Rarity: " + current.rarity;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Identitas berhasil disalin!");
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    toast("Identitas berhasil disalin!");
+  }
+});
+
+// EFEK KARTU 3D
+const card = $("card");
+
+card.addEventListener("mousemove",e => {
+  if(innerWidth < 800) return;
+
+  const rect = card.getBoundingClientRect();
+  const x = (e.clientX-rect.left)/rect.width;
+  const y = (e.clientY-rect.top)/rect.height;
+
+  card.style.transform =
+    `rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*8}deg)`;
+});
+
+card.addEventListener("mouseleave",() => {
+  card.style.transform = "";
+});
+
+// PARTIKEL MELAYANG
+const canvas = $("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+  canvas.width = innerWidth*devicePixelRatio;
+  canvas.height = innerHeight*devicePixelRatio;
+
+  canvas.style.width = innerWidth+"px";
+  canvas.style.height = innerHeight+"px";
+
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+
+  particles = Array.from({length:45},() => ({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    r:Math.random()*1.8+.3,
+    speed:Math.random()*.35+.1,
+    alpha:Math.random()*.5+.1
+  }));
+}
+
+function drawParticles() {
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+
+    if(p.y < -10) {
+      p.y = innerHeight+10;
+      p.x = Math.random()*innerWidth;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(190,180,255,${p.alpha})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawParticles);
+}
+
+resize();
+drawParticles();
+window.addEventListener("resize",resize);
+
+// EFEK LEGENDARY
+function burst() {
+  const colors = ["#c4b5fd","#7dd3fc","#ffe49a","#fff"];
+
+  for(let i=0;i<65;i++) {
+    const p = document.createElement("div");
+
+    p.style.position = "fixed";
+    p.style.width = "5px";
+    p.style.height = "5px";
+    p.style.borderRadius = "50%";
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.left = "50%";
+    p.style.top = "50%";
+    p.style.zIndex = "20";
+    p.style.pointerEvents = "none";
+
+    document.body.appendChild(p);
+
+    const angle = Math.random()*Math.PI*2;
+    const distance = Math.random()*260+80;
+
+    const dx = Math.cos(angle)*distance;
+    const dy = Math.sin(angle)*distance;
+
+    p.animate([
+      {transform:"translate(0,0) scale(1)",opacity:1},
+      {transform:`translate(${dx}px,${dy}px) scale(0)`,opacity:0}
+    ],{
+      duration:1000+Math.random()*700,
+      easing:"cubic-bezier(.1,.8,.3,1)"
+    });
+
+    setTimeout(() => p.remove(),1800);
+  }
+}
+
+</script>
+
+</body>
+</html>
