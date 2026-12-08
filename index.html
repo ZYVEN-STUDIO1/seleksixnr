@@ -5,359 +5,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XIONARA — Member Selection</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#080914;
---glass:rgba(255,255,255,.055);
---border:rgba(255,255,255,.1);
---purple:#a78bfa;
---blue:#718cff;
---text:#f7f7ff;
---muted:#9295b5;
-}
-body{
-font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-background:var(--bg);
-color:var(--text);
-min-height:100vh;
-overflow-x:hidden;
-}
-body:before{
-content:"";
-position:fixed;
-width:600px;height:600px;
-top:-250px;left:-150px;
-background:#6542ff20;
-filter:blur(100px);
-pointer-events:none;
-animation:orb 12s infinite alternate;
-}
-body:after{
-content:"";
-position:fixed;
-width:500px;height:500px;
-right:-200px;bottom:-200px;
-background:#287aff18;
-filter:blur(100px);
-pointer-events:none;
-animation:orb 15s infinite alternate-reverse;
-}
-@keyframes orb{
-to{transform:translate(100px,80px) scale(1.2)}
-}
-@keyframes fade{
-from{opacity:0;transform:translateY(25px)}
-to{opacity:1;transform:translateY(0)}
-}
-@keyframes shine{
-0%{background-position:0%}
-100%{background-position:200%}
-}
-@keyframes spin{
-to{transform:rotate(360deg)}
-}
-@keyframes pulse{
-50%{opacity:.4;transform:scale(.95)}
-}
-@keyframes scan{
-0%{top:0}
-100%{top:100%}
-}
-@keyframes pop{
-0%{transform:scale(.7);opacity:0}
-100%{transform:scale(1);opacity:1}
-}
-.wrapper{
-position:relative;
-z-index:2;
-width:100%;
-max-width:470px;
-margin:auto;
-padding:25px 17px 40px;
-}
-.topbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:45px;
-animation:fade .7s;
-}
-.brand{
-display:flex;
-align-items:center;
-gap:11px;
-}
-.brand-icon{
-width:39px;height:39px;
-border-radius:13px;
-background:linear-gradient(135deg,#b9a3ff,#657bff);
-display:grid;place-items:center;
-font-size:19px;font-weight:900;
-box-shadow:0 0 25px #927aff50;
-}
-.brand-name{
-font-size:14px;
-font-weight:900;
-letter-spacing:2px;
-}
-.brand-sub{
-font-size:9px;
-color:var(--muted);
-letter-spacing:2px;
-margin-top:4px;
-}
-.online{
-font-size:10px;
-color:#9de9c0;
-display:flex;
-align-items:center;
-gap:7px;
-}
-.online:before{
-content:"";
-width:6px;height:6px;
-border-radius:50%;
-background:#67e6a1;
-box-shadow:0 0 10px #67e6a1;
-}
-.hero{
-text-align:center;
-margin-bottom:30px;
-animation:fade .9s;
-}
-.hero-label{
-display:inline-block;
-border:1px solid #a78bfa30;
-background:#a78bfa0d;
-color:#bba8ff;
-padding:8px 13px;
-border-radius:30px;
-font-size:9px;
-letter-spacing:2px;
-margin-bottom:17px;
-}
-.hero h1{
-font-size:35px;
-line-height:1.15;
-letter-spacing:-1.5px;
-font-weight:900;
-}
-.hero h1 span{
-background:linear-gradient(100deg,#c4b5fd,#819aff,#c4b5fd);
-background-size:200%;
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-animation:shine 5s linear infinite;
-}
-.hero p{
-font-size:12px;
-line-height:1.8;
-color:var(--muted);
-margin-top:13px;
-}
-.card{
-background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
-border:1px solid var(--border);
-border-radius:25px;
-padding:23px;
-backdrop-filter:blur(28px);
--webkit-backdrop-filter:blur(28px);
-box-shadow:0 25px 70px #0004,inset 0 1px #ffffff08;
-margin-bottom:17px;
-animation:fade .7s;
-}
-.card-head{
-display:flex;
-align-items:center;
-gap:11px;
-margin-bottom:19px;
-}
-.head-icon{
-width:40px;height:40px;
-border-radius:14px;
-display:grid;place-items:center;
-background:#9c80ff18;
-border:1px solid #9c80ff25;
-font-size:17px;
-}
-.card h2{
-font-size:18px;
-letter-spacing:-.4px;
-}
-.card-desc{
-font-size:11px;
-line-height:1.8;
-color:var(--muted);
-margin-top:6px;
-}
-label{
-display:block;
-font-size:10px;
-font-weight:700;
-color:#bcbdd4;
-margin:16px 0 9px;
-}
-input,select{
-width:100%;
-background:rgba(8,10,25,.8);
-border:1px solid #ffffff12;
-border-radius:13px;
-padding:14px;
-color:white;
-font-size:12px;
-outline:none;
-transition:.25s;
-}
-input:focus,select:focus{
-border-color:#a78bfa85;
-box-shadow:0 0 0 4px #a78bfa10;
-}
+:root{--bg:#080914;--purple:#a78bfa;--blue:#718cff;--muted:#999bb9}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+body:before{background:#6e48ff22;top:-220px;left:-160px;animation:orb 12s infinite alternate}
+body:after{background:#267aff1b;bottom:-200px;right:-160px;animation:orb 15s infinite alternate-reverse}
+@keyframes orb{to{transform:translate(100px,80px) scale(1.3)}}
+@keyframes fade{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.4;transform:scale(.95)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes scan{from{top:0}to{top:100%}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.wrap{position:relative;z-index:2;max-width:470px;margin:auto;padding:25px 17px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:45px;animation:fade .7s}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#b9a3ff,#657bff);display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:0 0 25px #927aff50}
+.brand-name{font-size:14px;font-weight:900;letter-spacing:2px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.online{font-size:9px;color:#9de9c0}
+.online:before{content:"●";margin-right:7px;box-shadow:0 0 10px #67e6a1}
+.hero{text-align:center;margin-bottom:30px;animation:fade .9s}
+.pill{display:inline-block;border:1px solid #a78bfa30;background:#a78bfa0d;color:#bba8ff;padding:8px 13px;border-radius:30px;font-size:9px;letter-spacing:2px;margin-bottom:18px}
+.hero h1{font-size:35px;line-height:1.15;letter-spacing:-1.5px;font-weight:900}
+.hero h1 span{background:linear-gradient(100deg,#c4b5fd,#819aff,#c4b5fd);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.hero p{font-size:12px;line-height:1.8;color:var(--muted);margin-top:13px}
+.card{background:linear-gradient(145deg,#ffffff0c,#ffffff04);border:1px solid #ffffff13;border-radius:25px;padding:23px;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 25px 70px #0004,inset 0 1px #ffffff08;margin-bottom:17px;animation:fade .7s}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.head-icon{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:#9c80ff18;border:1px solid #9c80ff25;font-size:17px}
+h2{font-size:18px;letter-spacing:-.4px}
+.desc{font-size:11px;line-height:1.8;color:var(--muted);margin-top:6px}
+label{display:block;font-size:10px;font-weight:700;color:#bcbdd4;margin:16px 0 9px}
+input,select{width:100%;background:#080a19d9;border:1px solid #ffffff15;border-radius:13px;padding:14px;color:white;font-size:12px;outline:none;transition:.25s}
+input:focus,select:focus{border-color:#a78bfa85;box-shadow:0 0 0 4px #a78bfa10}
 select option{background:#101122}
-button{
-width:100%;
-padding:15px;
-border:1px solid #ffffff12;
-border-radius:14px;
-background:linear-gradient(110deg,#a48aff,#718cff);
-color:white;
-font-size:12px;
-font-weight:800;
-letter-spacing:.3px;
-cursor:pointer;
-margin-top:17px;
-transition:.25s;
-box-shadow:0 8px 28px #827aff20;
-}
-button:hover{
-transform:translateY(-2px);
-box-shadow:0 12px 35px #827aff35;
-filter:brightness(1.1);
-}
+button{width:100%;padding:15px;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(110deg,#a48aff,#718cff);color:white;font-size:12px;font-weight:800;cursor:pointer;margin-top:17px;transition:.25s;box-shadow:0 8px 28px #827aff20}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 35px #827aff35;filter:brightness(1.1)}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.5;cursor:wait}
-.secondary{
-background:#ffffff06;
-border:1px solid var(--border);
-box-shadow:none;
-}
-.profile{
-display:flex;
-align-items:center;
-gap:14px;
-padding:15px;
-border-radius:17px;
-background:#ffffff05;
-border:1px solid #ffffff0b;
-margin:18px 0;
-}
-.avatar{
-width:60px;height:60px;
-border-radius:19px;
-object-fit:cover;
-background:#24213c;
-border:1px solid #ffffff15;
-}
+.secondary{background:#ffffff06;border:1px solid #ffffff18;box-shadow:none}
+.profile{display:flex;align-items:center;gap:14px;padding:15px;border-radius:17px;background:#ffffff05;border:1px solid #ffffff0b;margin:18px 0}
+.avatar{width:60px;height:60px;border-radius:19px;object-fit:cover;background:#24213c;border:1px solid #ffffff15}
 .profile h3{font-size:14px}
-.profile p{
-font-size:11px;
-color:var(--muted);
-margin-top:5px;
-}
-.profile-tag{
-font-size:9px;
-color:#9fe9bd;
-margin-top:8px;
-}
-.status{
-padding:14px;
-border:1px solid #ffffff10;
-background:#ffffff05;
-border-radius:14px;
-font-size:11px;
-line-height:1.8;
-color:#c3c4d9;
-margin-top:14px;
-overflow-wrap:anywhere;
-}
-.good{color:#83e5b0}
-.bad{color:#ff9aaa}
-.pending{color:#ffd48b}
+.profile p{font-size:11px;color:var(--muted);margin-top:5px}
+.profile-tag{font-size:9px;color:#9fe9bd;margin-top:8px}
+.status{padding:14px;border:1px solid #ffffff10;background:#ffffff05;border-radius:14px;font-size:11px;line-height:1.8;color:#c3c4d9;margin-top:14px;overflow-wrap:anywhere}
+.good{color:#83e5b0}.bad{color:#ff9aaa}.pending{color:#ffd48b}
 .hidden{display:none!important}
-.admin-list{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-margin-top:15px;
-}
-.admin{
-padding:9px 12px;
-border-radius:30px;
-font-size:10px;
-background:#ffffff07;
-border:1px solid #ffffff12;
-color:#c7c4e2;
-}
-.footer{
-text-align:center;
-padding:25px 0;
-font-size:9px;
-letter-spacing:2px;
-color:#646783;
-}
-.loading{
-width:40px;height:40px;
-border-radius:50%;
-border:3px solid #ffffff12;
-border-top-color:#a78bfa;
-animation:spin .8s linear infinite;
-margin:20px auto;
-}
-.scanbox{
-position:relative;
-overflow:hidden;
-}
-.scanbox:after{
-content:"";
-position:absolute;
-left:0;right:0;
-height:2px;
-background:#9b8aff;
-box-shadow:0 0 20px #9b8aff;
-animation:scan 1.8s linear infinite;
-}
-.result-icon{
-width:62px;height:62px;
-margin:10px auto 20px;
-border-radius:22px;
-display:grid;place-items:center;
-font-size:25px;
-background:#8c79ff20;
-border:1px solid #a78bfa35;
-animation:pop .5s;
-}
+.admin-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.admin{padding:9px 12px;border-radius:30px;font-size:10px;background:#ffffff07;border:1px solid #ffffff12;color:#c7c4e2}
+.footer{text-align:center;padding:25px 0;font-size:9px;letter-spacing:2px;color:#646783;line-height:2}
+.loading{width:38px;height:38px;border-radius:50%;border:3px solid #ffffff12;border-top-color:#a78bfa;animation:spin .8s linear infinite;margin:18px auto}
+.result-icon{width:62px;height:62px;margin:10px auto 20px;border-radius:22px;display:grid;place-items:center;font-size:25px;background:#8c79ff20;border:1px solid #a78bfa35;animation:pop .5s}
 .result-title{text-align:center}
 .result-title h2{font-size:24px}
-.result-title p{
-font-size:11px;
-color:var(--muted);
-margin-top:9px;
-line-height:1.7;
-}
-.divider{
-height:1px;
-background:#ffffff0c;
-margin:20px 0;
-}
+.result-title p{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.7}
+.divider{height:1px;background:#ffffff0c;margin:20px 0}
+.scan{position:relative;overflow:hidden}
+.scan:after{content:"";position:absolute;left:0;right:0;height:2px;background:#9b8aff;box-shadow:0 0 20px #9b8aff;animation:scan 1.8s linear infinite}
 </style>
 </head>
-
 <body>
-<div class="wrapper">
+<div class="wrap">
 
-<header class="topbar">
+<header>
 <div class="brand">
 <div class="brand-icon">X</div>
 <div>
@@ -369,36 +82,33 @@ margin:20px 0;
 </header>
 
 <div class="hero">
-<div class="hero-label">MEMBER VERIFICATION SYSTEM</div>
+<div class="pill">MEMBER VERIFICATION SYSTEM</div>
 <h1>Enter the<br><span>Xionara Universe.</span></h1>
 <p>One community. One identity.<br>Begin your member verification journey.</p>
 </div>
 
 <section class="card" id="home">
-<div class="card-head">
+<div class="head">
 <div class="head-icon">⌘</div>
 <div>
 <h2>Member Access</h2>
-<p class="card-desc">Masukkan username TikTok untuk memulai.</p>
+<p class="desc">Masukkan username TikTok untuk memulai.</p>
 </div>
 </div>
-
 <label>TIKTOK USERNAME</label>
 <input id="username" placeholder="@username" autocomplete="off">
-
 <button id="startBtn" onclick="start()">Continue →</button>
 <div id="homeStatus" class="status hidden"></div>
 </section>
 
 <section class="card hidden" id="preview">
-<div class="card-head">
+<div class="head">
 <div class="head-icon">◈</div>
 <div>
 <h2>Profile Preview</h2>
-<p class="card-desc">Periksa identitas sebelum seleksi.</p>
+<p class="desc">Periksa identitas sebelum seleksi.</p>
 </div>
 </div>
-
 <div class="profile">
 <img id="avatar" class="avatar" src="mascot.webp.jpeg" alt="Avatar">
 <div>
@@ -407,22 +117,17 @@ margin:20px 0;
 <div class="profile-tag">● PROFILE DETECTED</div>
 </div>
 </div>
-
 <div id="apiNote" class="status">Profile ready.</div>
-
 <label>COMMUNITY NAME / CN</label>
 <input id="cn" placeholder="Nama kamu | 𝙁𝙩 𝙓𝙉𝙍">
-
 <label>TIKTOK BIO</label>
 <input id="bio" placeholder="part of xionara community">
-
 <label>SELECTION NOTE</label>
 <select id="reason">
 <option value="">Pilih alasan (opsional)</option>
 <option value="Masih menunggu tanggal ganti nama biar bisa masuk terus">Masih menunggu tanggal ganti nama</option>
 <option value="Alasan lainnya">Alasan lainnya</option>
 </select>
-
 <button onclick="check()">Verify Identity →</button>
 <button class="secondary" onclick="back()">← Back</button>
 </section>
@@ -435,32 +140,27 @@ margin:20px 0;
 </div>
 <div class="divider"></div>
 <div class="status" id="resultStatus"></div>
-
 <div id="joinArea" class="hidden">
 <button onclick="joinGroup()">Enter Community →</button>
 </div>
-
 <div id="pendingArea" class="hidden">
 <button onclick="contactAdmin()">Contact Admin →</button>
 </div>
-
 <div id="failedArea" class="hidden">
 <button onclick="back()">Check Again</button>
 <button class="secondary" onclick="contactAdmin()">Contact Admin</button>
 </div>
-
 <button class="secondary" onclick="resetPage()">Return Home</button>
 </section>
 
 <section class="card">
-<div class="card-head">
+<div class="head">
 <div class="head-icon">✧</div>
 <div>
 <h2>Community Support</h2>
-<p class="card-desc">Official selection administrators.</p>
+<p class="desc">Official selection administrators.</p>
 </div>
 </div>
-
 <div class="admin-list">
 <span class="admin">Raul</span>
 <span class="admin">Zen</span>
@@ -470,36 +170,32 @@ margin:20px 0;
 <span class="admin">Kyyris</span>
 <span class="admin">Ryuu</span>
 </div>
-
 <button class="secondary" onclick="contactAdmin()">Contact Support ↗</button>
 </section>
 
 <footer class="footer">
-XIONARA COMMUNITY © 2026<br><br>
+XIONARA COMMUNITY © 2026<br>
 DESIGNED FOR THE COMMUNITY
 </footer>
 </div>
 
 <script>
-/* ===== API CONFIGURATION ===== */
+/* ===== API CONFIG ===== */
 
-// Gunakan API key yang sama dengan versi sebelumnya.
-const API_KEY = "2fNT5GjpqArbboeB76zrr2pY";
+// Masukkan API key baru di sini.
+const API_KEY="2fNT5GjpqArbboeB76zrr2pY";
 
-const BIO_REQUIRED = "part of xionara community";
-const CN_REQUIRED = "𝙁𝙩 𝙓𝙉𝙍";
+const BIO_REQUIRED="part of xionara community";
+const CN_REQUIRED="𝙁𝙩 𝙓𝙉𝙍";
+const ADMIN_WA="6285782195122";
+const GROUP_LINK="https://chat.whatsapp.com/D56WlsW9WhUIgvPipoQIae?s=cl&p=a&iam=2";
 
-const ADMIN_WA = "6285782195122";
+let profileData=null;
 
-const GROUP_LINK =
-"https://chat.whatsapp.com/D56WlsW9WhUIgvPipoQIae?s=cl&p=a&iam=2";
-
-let profileData = null;
-
-/* ===== CN VALIDATION ===== */
+/* ===== VALIDATION ===== */
 
 function normalizeCN(text){
-return String(text || "")
+return String(text||"")
 .normalize("NFKC")
 .replace(/[\u200B-\u200D\uFEFF]/g,"")
 .replace(/\s+/g," ")
@@ -515,33 +211,30 @@ function checkBio(bio){
 return normalizeCN(bio).includes(normalizeCN(BIO_REQUIRED));
 }
 
-/* ===== TIKTOK API ===== */
+/* ===== PROFILE API ===== */
 
 async function getTikTokProfile(username){
+const url="https://www.searchapi.io/api/v1/search?engine=tiktok_profile&username="+encodeURIComponent(username);
 
-const url =
-"https://www.searchapi.io/api/v1/search?engine=tiktok_profile&username="+
-encodeURIComponent(username);
-
-const response = await fetch(url,{
+const response=await fetch(url,{
 headers:{
 "Authorization":"Bearer "+API_KEY
 }
 });
 
-const data = await response.json();
+const data=await response.json();
 
 if(!response.ok){
-throw new Error(data.error || "API Error "+response.status);
+throw new Error(data.error||"API Error "+response.status);
 }
 
-const p = data.profile || data.user || data;
+const p=data.profile||data.user||data;
 
 return {
-username:p.username || username,
-name:p.name || p.nickname || p.display_name || username,
-bio:p.bio || p.signature || "",
-avatar:p.avatar || p.avatar_url || p.profile_pic || ""
+username:p.username||username,
+name:p.name||p.nickname||p.display_name||username,
+bio:p.bio||p.signature||"",
+avatar:p.avatar||p.avatar_url||p.profile_pic||""
 };
 }
 
@@ -557,10 +250,7 @@ document.getElementById(id).classList.remove("hidden");
 /* ===== START ===== */
 
 async function start(){
-
-const username=document.getElementById("username")
-.value.trim().replace(/^@/,"");
-
+const username=document.getElementById("username").value.trim().replace(/^@/,"");
 const status=document.getElementById("homeStatus");
 const btn=document.getElementById("startBtn");
 
@@ -576,58 +266,39 @@ status.classList.remove("hidden");
 status.innerHTML='<div class="loading"></div>Connecting to profile API...';
 
 try{
-
-if(API_KEY==="2fNT5GjpqArbboeB76zrr2pY"){
+if(API_KEY==="GANTI_DENGAN_API_KEY_BARU"){
 throw new Error("API key belum diisi.");
 }
 
 profileData=await getTikTokProfile(username);
 
-document.getElementById("displayName").textContent=
-profileData.name;
-
-document.getElementById("handle").textContent=
-"@"+profileData.username;
-
-document.getElementById("avatar").src=
-profileData.avatar || "mascot.webp.jpeg";
-
-document.getElementById("cn").value=
-profileData.name || "";
-
-document.getElementById("bio").value=
-profileData.bio || "";
+document.getElementById("displayName").textContent=profileData.name;
+document.getElementById("handle").textContent="@"+profileData.username;
+document.getElementById("avatar").src=profileData.avatar||"mascot.webp.jpeg";
+document.getElementById("cn").value=profileData.name||"";
+document.getElementById("bio").value=profileData.bio||"";
 
 document.getElementById("apiNote").innerHTML=
-'<span class="good">● PROFILE CONNECTED</span><br>'+
-'Profil berhasil dimuat. Silakan periksa CN dan bio.';
-
+'<span class="good">● PROFILE CONNECTED</span><br>Profil berhasil dimuat. Periksa CN dan bio.';
 }catch(error){
-
 profileData={username:username,name:username};
-
 document.getElementById("displayName").textContent=username;
 document.getElementById("handle").textContent="@"+username;
 document.getElementById("avatar").src="mascot.webp.jpeg";
 document.getElementById("cn").value="";
 document.getElementById("bio").value="";
-
 document.getElementById("apiNote").innerHTML=
-'<span class="pending">● MANUAL PROFILE MODE</span><br>'+
-'API tidak berhasil memuat profil. Isi CN dan bio secara manual.<br>'+
-error.message;
+'<span class="pending">● MANUAL PROFILE MODE</span><br>API gagal memuat profil. Isi CN dan bio manual.<br>'+error.message;
 }
 
 btn.disabled=false;
 btn.textContent="Continue →";
-
 show("preview");
 }
 
 /* ===== SELECTION ===== */
 
 function check(){
-
 const cn=document.getElementById("cn").value;
 const bio=document.getElementById("bio").value;
 const reason=document.getElementById("reason").value;
@@ -647,49 +318,37 @@ const status=document.getElementById("resultStatus");
 const icon=document.getElementById("resultIcon");
 
 if(reason==="Masih menunggu tanggal ganti nama biar bisa masuk terus"){
-
 title.textContent="Selection Pending";
-desc.textContent="Profil kamu sedang menunggu konfirmasi admin.";
+desc.textContent="Profil kamu menunggu konfirmasi admin.";
 icon.textContent="◷";
-
-status.innerHTML=
-'<span class="pending">● WAITING FOR ADMIN</span><br>'+
-'Alasan: '+reason;
-
+status.innerHTML='<span class="pending">● WAITING FOR ADMIN</span><br>Alasan: '+reason;
 document.getElementById("pendingArea").classList.remove("hidden");
 return;
 }
 
-if(cnValid && bioValid){
-
+if(cnValid&&bioValid){
 title.textContent="Identity Verified";
 desc.textContent="Selamat! Kamu memenuhi persyaratan Xionara Community.";
 icon.textContent="✓";
-
-status.innerHTML=
-'<span class="good">● SELECTION APPROVED</span><br>'+
-'CN dan bio memenuhi persyaratan.';
-
+status.innerHTML='<span class="good">● SELECTION APPROVED</span><br>CN dan bio memenuhi persyaratan.';
 document.getElementById("joinArea").classList.remove("hidden");
 return;
 }
 
 title.textContent="Verification Failed";
-desc.textContent="Beberapa persyaratan belum sesuai. Periksa kembali.";
+desc.textContent="Beberapa persyaratan belum sesuai.";
 icon.textContent="!";
 
 let message="";
 
 if(!cnValid){
-message+='<span class="bad">● CN NOT VERIFIED</span><br>'+
-'CN harus mengandung '+CN_REQUIRED+'<br><br>';
+message+='<span class="bad">● CN NOT VERIFIED</span><br>CN harus mengandung '+CN_REQUIRED+'<br><br>';
 }else{
 message+='<span class="good">● CN VERIFIED</span><br><br>';
 }
 
 if(!bioValid){
-message+='<span class="bad">● BIO NOT VERIFIED</span><br>'+
-'Bio harus mengandung '+BIO_REQUIRED;
+message+='<span class="bad">● BIO NOT VERIFIED</span><br>Bio harus mengandung '+BIO_REQUIRED;
 }else{
 message+='<span class="good">● BIO VERIFIED</span>';
 }
@@ -698,25 +357,16 @@ status.innerHTML=message;
 document.getElementById("failedArea").classList.remove("hidden");
 }
 
-/* ===== ACTIONS ===== */
+/* ===== BUTTONS ===== */
 
 function joinGroup(){
 window.open(GROUP_LINK,"_blank");
 }
 
 function contactAdmin(){
-
 const username=document.getElementById("username").value.trim();
-
-const message=
-"Halo Admin Xionara, saya ingin bantuan seleksi member.\n"+
-"Username TikTok: "+username;
-
-window.open(
-"https://wa.me/"+ADMIN_WA+
-"?text="+encodeURIComponent(message),
-"_blank"
-);
+const message="Halo Admin Xionara, saya ingin bantuan seleksi member.\nUsername TikTok: "+username;
+window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(message),"_blank");
 }
 
 function back(){
