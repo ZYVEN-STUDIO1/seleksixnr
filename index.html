@@ -4,372 +4,732 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xionara Community — Selection</title>
+<title>XIONARA — Member Selection</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#080914;--glass:rgba(255,255,255,.065);--line:rgba(255,255,255,.12);--purple:#9b7aff;--blue:#6e8dff}
-body{min-height:100vh;background:radial-gradient(ellipse at top,#20143c 0%,#0b0c1b 45%,#070810 100%);color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:25px 16px}
-.container{max-width:440px;margin:auto}
-.logo{text-align:center;margin:25px 0 28px}
-.logo .symbol{width:62px;height:62px;border-radius:22px;margin:auto auto 14px;background:linear-gradient(135deg,#b19aff,#5c69ff);display:grid;place-items:center;font-size:27px;font-weight:900;box-shadow:0 0 35px #8b68ff55}
-.logo h1{font-size:25px;letter-spacing:3px;font-weight:800}
-.logo p{color:#9d9db7;font-size:12px;letter-spacing:2px;margin-top:7px}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:23px;backdrop-filter:blur(25px);box-shadow:0 20px 60px #0005;margin-bottom:16px}
-.tag{font-size:10px;color:#b7a3ff;letter-spacing:2px;font-weight:800;margin-bottom:10px}
-h2{font-size:20px;margin-bottom:8px}
-.desc{font-size:12px;line-height:1.7;color:#a6a6bd;margin-bottom:20px}
-label{font-size:11px;color:#bcbcd2;display:block;margin:15px 0 8px}
-input,select{width:100%;background:#101122;border:1px solid #ffffff18;border-radius:13px;padding:14px;color:#fff;font-size:13px;outline:none}
-input:focus,select:focus{border-color:#a18aff;box-shadow:0 0 0 3px #9275ff16}
-button{border:0;cursor:pointer;width:100%;border-radius:14px;padding:15px;font-weight:800;font-size:13px;color:white;background:linear-gradient(120deg,#9b7aff,#647cff);margin-top:18px;box-shadow:0 8px 25px #816aff22}
-button:disabled{opacity:.5}
-.secondary{background:#ffffff0b;border:1px solid var(--line);box-shadow:none}
-.profile{display:flex;align-items:center;gap:14px;margin:18px 0}
-.avatar{width:60px;height:60px;border-radius:20px;background:#27243c;object-fit:cover}
-.profile h3{font-size:15px}
-.profile p{font-size:11px;color:#9999b4;margin-top:5px}
-.status{border:1px solid var(--line);background:#ffffff08;padding:13px;border-radius:14px;font-size:12px;line-height:1.6;color:#c5c4d9;margin-top:14px}
-.ok{color:#83e5b0}.bad{color:#ff9aab}.wait{color:#ffd58a}
+:root{
+--bg:#080914;
+--glass:rgba(255,255,255,.055);
+--border:rgba(255,255,255,.1);
+--purple:#a78bfa;
+--blue:#718cff;
+--text:#f7f7ff;
+--muted:#9295b5;
+}
+body{
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:var(--bg);
+color:var(--text);
+min-height:100vh;
+overflow-x:hidden;
+}
+body:before{
+content:"";
+position:fixed;
+width:600px;height:600px;
+top:-250px;left:-150px;
+background:#6542ff20;
+filter:blur(100px);
+pointer-events:none;
+animation:orb 12s infinite alternate;
+}
+body:after{
+content:"";
+position:fixed;
+width:500px;height:500px;
+right:-200px;bottom:-200px;
+background:#287aff18;
+filter:blur(100px);
+pointer-events:none;
+animation:orb 15s infinite alternate-reverse;
+}
+@keyframes orb{
+to{transform:translate(100px,80px) scale(1.2)}
+}
+@keyframes fade{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes shine{
+0%{background-position:0%}
+100%{background-position:200%}
+}
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+@keyframes pulse{
+50%{opacity:.4;transform:scale(.95)}
+}
+@keyframes scan{
+0%{top:0}
+100%{top:100%}
+}
+@keyframes pop{
+0%{transform:scale(.7);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+.wrapper{
+position:relative;
+z-index:2;
+width:100%;
+max-width:470px;
+margin:auto;
+padding:25px 17px 40px;
+}
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:45px;
+animation:fade .7s;
+}
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+}
+.brand-icon{
+width:39px;height:39px;
+border-radius:13px;
+background:linear-gradient(135deg,#b9a3ff,#657bff);
+display:grid;place-items:center;
+font-size:19px;font-weight:900;
+box-shadow:0 0 25px #927aff50;
+}
+.brand-name{
+font-size:14px;
+font-weight:900;
+letter-spacing:2px;
+}
+.brand-sub{
+font-size:9px;
+color:var(--muted);
+letter-spacing:2px;
+margin-top:4px;
+}
+.online{
+font-size:10px;
+color:#9de9c0;
+display:flex;
+align-items:center;
+gap:7px;
+}
+.online:before{
+content:"";
+width:6px;height:6px;
+border-radius:50%;
+background:#67e6a1;
+box-shadow:0 0 10px #67e6a1;
+}
+.hero{
+text-align:center;
+margin-bottom:30px;
+animation:fade .9s;
+}
+.hero-label{
+display:inline-block;
+border:1px solid #a78bfa30;
+background:#a78bfa0d;
+color:#bba8ff;
+padding:8px 13px;
+border-radius:30px;
+font-size:9px;
+letter-spacing:2px;
+margin-bottom:17px;
+}
+.hero h1{
+font-size:35px;
+line-height:1.15;
+letter-spacing:-1.5px;
+font-weight:900;
+}
+.hero h1 span{
+background:linear-gradient(100deg,#c4b5fd,#819aff,#c4b5fd);
+background-size:200%;
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+animation:shine 5s linear infinite;
+}
+.hero p{
+font-size:12px;
+line-height:1.8;
+color:var(--muted);
+margin-top:13px;
+}
+.card{
+background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+border:1px solid var(--border);
+border-radius:25px;
+padding:23px;
+backdrop-filter:blur(28px);
+-webkit-backdrop-filter:blur(28px);
+box-shadow:0 25px 70px #0004,inset 0 1px #ffffff08;
+margin-bottom:17px;
+animation:fade .7s;
+}
+.card-head{
+display:flex;
+align-items:center;
+gap:11px;
+margin-bottom:19px;
+}
+.head-icon{
+width:40px;height:40px;
+border-radius:14px;
+display:grid;place-items:center;
+background:#9c80ff18;
+border:1px solid #9c80ff25;
+font-size:17px;
+}
+.card h2{
+font-size:18px;
+letter-spacing:-.4px;
+}
+.card-desc{
+font-size:11px;
+line-height:1.8;
+color:var(--muted);
+margin-top:6px;
+}
+label{
+display:block;
+font-size:10px;
+font-weight:700;
+color:#bcbdd4;
+margin:16px 0 9px;
+}
+input,select{
+width:100%;
+background:rgba(8,10,25,.8);
+border:1px solid #ffffff12;
+border-radius:13px;
+padding:14px;
+color:white;
+font-size:12px;
+outline:none;
+transition:.25s;
+}
+input:focus,select:focus{
+border-color:#a78bfa85;
+box-shadow:0 0 0 4px #a78bfa10;
+}
+select option{background:#101122}
+button{
+width:100%;
+padding:15px;
+border:1px solid #ffffff12;
+border-radius:14px;
+background:linear-gradient(110deg,#a48aff,#718cff);
+color:white;
+font-size:12px;
+font-weight:800;
+letter-spacing:.3px;
+cursor:pointer;
+margin-top:17px;
+transition:.25s;
+box-shadow:0 8px 28px #827aff20;
+}
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 12px 35px #827aff35;
+filter:brightness(1.1);
+}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:wait}
+.secondary{
+background:#ffffff06;
+border:1px solid var(--border);
+box-shadow:none;
+}
+.profile{
+display:flex;
+align-items:center;
+gap:14px;
+padding:15px;
+border-radius:17px;
+background:#ffffff05;
+border:1px solid #ffffff0b;
+margin:18px 0;
+}
+.avatar{
+width:60px;height:60px;
+border-radius:19px;
+object-fit:cover;
+background:#24213c;
+border:1px solid #ffffff15;
+}
+.profile h3{font-size:14px}
+.profile p{
+font-size:11px;
+color:var(--muted);
+margin-top:5px;
+}
+.profile-tag{
+font-size:9px;
+color:#9fe9bd;
+margin-top:8px;
+}
+.status{
+padding:14px;
+border:1px solid #ffffff10;
+background:#ffffff05;
+border-radius:14px;
+font-size:11px;
+line-height:1.8;
+color:#c3c4d9;
+margin-top:14px;
+overflow-wrap:anywhere;
+}
+.good{color:#83e5b0}
+.bad{color:#ff9aaa}
+.pending{color:#ffd48b}
 .hidden{display:none!important}
-.admins{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.admin{font-size:11px;border:1px solid #ffffff16;background:#ffffff08;padding:8px 11px;border-radius:20px;color:#c6c2df}
-.footer{text-align:center;color:#666782;font-size:10px;letter-spacing:1px;margin:22px 0}
-a{color:#b7a3ff;text-decoration:none}
+.admin-list{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:15px;
+}
+.admin{
+padding:9px 12px;
+border-radius:30px;
+font-size:10px;
+background:#ffffff07;
+border:1px solid #ffffff12;
+color:#c7c4e2;
+}
+.footer{
+text-align:center;
+padding:25px 0;
+font-size:9px;
+letter-spacing:2px;
+color:#646783;
+}
+.loading{
+width:40px;height:40px;
+border-radius:50%;
+border:3px solid #ffffff12;
+border-top-color:#a78bfa;
+animation:spin .8s linear infinite;
+margin:20px auto;
+}
+.scanbox{
+position:relative;
+overflow:hidden;
+}
+.scanbox:after{
+content:"";
+position:absolute;
+left:0;right:0;
+height:2px;
+background:#9b8aff;
+box-shadow:0 0 20px #9b8aff;
+animation:scan 1.8s linear infinite;
+}
+.result-icon{
+width:62px;height:62px;
+margin:10px auto 20px;
+border-radius:22px;
+display:grid;place-items:center;
+font-size:25px;
+background:#8c79ff20;
+border:1px solid #a78bfa35;
+animation:pop .5s;
+}
+.result-title{text-align:center}
+.result-title h2{font-size:24px}
+.result-title p{
+font-size:11px;
+color:var(--muted);
+margin-top:9px;
+line-height:1.7;
+}
+.divider{
+height:1px;
+background:#ffffff0c;
+margin:20px 0;
+}
 </style>
 </head>
-<body>
-<div class="container">
 
-<div class="logo">
-  <div class="symbol">X</div>
-  <h1>XIONARA</h1>
-  <p>COMMUNITY SELECTION</p>
+<body>
+<div class="wrapper">
+
+<header class="topbar">
+<div class="brand">
+<div class="brand-icon">X</div>
+<div>
+<div class="brand-name">XIONARA</div>
+<div class="brand-sub">COMMUNITY</div>
+</div>
+</div>
+<div class="online">SYSTEM ONLINE</div>
+</header>
+
+<div class="hero">
+<div class="hero-label">MEMBER VERIFICATION SYSTEM</div>
+<h1>Enter the<br><span>Xionara Universe.</span></h1>
+<p>One community. One identity.<br>Begin your member verification journey.</p>
 </div>
 
-<!-- HALAMAN INPUT -->
 <section class="card" id="home">
-  <div class="tag">MEMBER ACCESS</div>
-  <h2>Join the community</h2>
-  <p class="desc">Masukkan username TikTok kamu untuk memulai proses seleksi member Xionara.</p>
+<div class="card-head">
+<div class="head-icon">⌘</div>
+<div>
+<h2>Member Access</h2>
+<p class="card-desc">Masukkan username TikTok untuk memulai.</p>
+</div>
+</div>
 
-  <label>Username TikTok</label>
-  <input id="username" placeholder="@username" autocomplete="off">
+<label>TIKTOK USERNAME</label>
+<input id="username" placeholder="@username" autocomplete="off">
 
-  <button id="startBtn" onclick="start()">Continue</button>
-  <div id="homeStatus" class="status hidden"></div>
+<button id="startBtn" onclick="start()">Continue →</button>
+<div id="homeStatus" class="status hidden"></div>
 </section>
 
-<!-- HALAMAN PREVIEW -->
 <section class="card hidden" id="preview">
-  <div class="tag">PROFILE PREVIEW</div>
-  <h2>Periksa profil kamu</h2>
-  <p class="desc">Pastikan profil yang ditampilkan benar sebelum melanjutkan seleksi.</p>
+<div class="card-head">
+<div class="head-icon">◈</div>
+<div>
+<h2>Profile Preview</h2>
+<p class="card-desc">Periksa identitas sebelum seleksi.</p>
+</div>
+</div>
 
-  <div class="profile">
-    <img id="avatar" class="avatar" src="mascot.webp.jpeg" alt="Avatar">
-    <div>
-      <h3 id="displayName">TikTok User</h3>
-      <p id="handle">@username</p>
-    </div>
-  </div>
+<div class="profile">
+<img id="avatar" class="avatar" src="mascot.webp.jpeg" alt="Avatar">
+<div>
+<h3 id="displayName">TikTok User</h3>
+<p id="handle">@username</p>
+<div class="profile-tag">● PROFILE DETECTED</div>
+</div>
+</div>
 
-  <div id="apiNote" class="status">Profil siap diperiksa.</div>
+<div id="apiNote" class="status">Profile ready.</div>
 
-  <label>CN / Nama TikTok</label>
-  <input id="cn" placeholder="Contoh: Raul Dè Valoiree | 𝙁𝙩 𝙓𝙉𝙍">
+<label>COMMUNITY NAME / CN</label>
+<input id="cn" placeholder="Nama kamu | 𝙁𝙩 𝙓𝙉𝙍">
 
-  <label>Bio TikTok</label>
-  <input id="bio" placeholder="part of xionara community">
+<label>TIKTOK BIO</label>
+<input id="bio" placeholder="part of xionara community">
 
-  <label>Jika belum bisa menggunakan CN</label>
-  <select id="reason">
-    <option value="">Pilih alasan (opsional)</option>
-    <option value="Masih menunggu tanggal ganti nama biar bisa masuk terus">Masih menunggu tanggal ganti nama biar bisa masuk terus</option>
-    <option value="Alasan lainnya">Alasan lainnya</option>
-  </select>
+<label>SELECTION NOTE</label>
+<select id="reason">
+<option value="">Pilih alasan (opsional)</option>
+<option value="Masih menunggu tanggal ganti nama biar bisa masuk terus">Masih menunggu tanggal ganti nama</option>
+<option value="Alasan lainnya">Alasan lainnya</option>
+</select>
 
-  <button onclick="check()">Check Selection</button>
-  <button class="secondary" onclick="back()">Kembali</button>
+<button onclick="check()">Verify Identity →</button>
+<button class="secondary" onclick="back()">← Back</button>
 </section>
 
-<!-- HASIL -->
 <section class="card hidden" id="result">
-  <div class="tag">SELECTION RESULT</div>
-  <h2 id="resultTitle">Hasil Seleksi</h2>
-  <p class="desc" id="resultDesc">Status seleksi member.</p>
-  <div class="status" id="resultStatus"></div>
+<div class="result-icon" id="resultIcon">✦</div>
+<div class="result-title">
+<h2 id="resultTitle">Selection Result</h2>
+<p id="resultDesc">Hasil seleksi member.</p>
+</div>
+<div class="divider"></div>
+<div class="status" id="resultStatus"></div>
 
-  <div id="joinArea" class="hidden">
-    <button onclick="joinGroup()">Join WhatsApp Group</button>
-  </div>
+<div id="joinArea" class="hidden">
+<button onclick="joinGroup()">Enter Community →</button>
+</div>
 
-  <div id="pendingArea" class="hidden">
-    <button onclick="contactAdmin()">Hubungi Admin</button>
-  </div>
+<div id="pendingArea" class="hidden">
+<button onclick="contactAdmin()">Contact Admin →</button>
+</div>
 
-  <div id="failedArea" class="hidden">
-    <button onclick="back()">Periksa Kembali</button>
-    <button class="secondary" onclick="contactAdmin()">Hubungi Admin</button>
-  </div>
-  <button class="secondary" onclick="resetPage()">Kembali ke awal</button>
+<div id="failedArea" class="hidden">
+<button onclick="back()">Check Again</button>
+<button class="secondary" onclick="contactAdmin()">Contact Admin</button>
+</div>
+
+<button class="secondary" onclick="resetPage()">Return Home</button>
 </section>
 
-<!-- INFO ADMIN -->
 <section class="card">
-  <div class="tag">COMMUNITY SUPPORT</div>
-  <h2>Selection Admin</h2>
-  <p class="desc">Hubungi admin jika mengalami kendala dalam proses seleksi.</p>
-  <div class="admins">
-    <span class="admin">Raul</span>
-    <span class="admin">Zen</span>
-    <span class="admin">kayeye</span>
-    <span class="admin">Marvel</span>
-    <span class="admin">Wanzzy</span>
-    <span class="admin">Kyyris</span>
-    <span class="admin">Ryuu</span>
-  </div>
-  <button class="secondary" onclick="contactAdmin()">Contact Admin</button>
+<div class="card-head">
+<div class="head-icon">✧</div>
+<div>
+<h2>Community Support</h2>
+<p class="card-desc">Official selection administrators.</p>
+</div>
+</div>
+
+<div class="admin-list">
+<span class="admin">Raul</span>
+<span class="admin">Zen</span>
+<span class="admin">kayeye</span>
+<span class="admin">Marvel</span>
+<span class="admin">Wanzzy</span>
+<span class="admin">Kyyris</span>
+<span class="admin">Ryuu</span>
+</div>
+
+<button class="secondary" onclick="contactAdmin()">Contact Support ↗</button>
 </section>
 
-<div class="footer">XIONARA COMMUNITY © 2026</div>
+<footer class="footer">
+XIONARA COMMUNITY © 2026<br><br>
+DESIGNED FOR THE COMMUNITY
+</footer>
 </div>
 
 <script>
-/* ================= CONFIG ================= */
+/* ===== API CONFIGURATION ===== */
 
-// Isi API KEY SearchApi kamu di sini.
-// Jangan gunakan API key pribadi di website publik.
-// Lebih aman menggunakan backend / proxy API.
-const API_KEY = "2fNT5GjpqArbboeB76zrr2pY";
+// Gunakan API key yang sama dengan versi sebelumnya.
+const API_KEY = "MASUKKAN_API_KEY_KAMU";
 
 const BIO_REQUIRED = "part of xionara community";
 const CN_REQUIRED = "𝙁𝙩 𝙓𝙉𝙍";
 
 const ADMIN_WA = "6285782195122";
+
 const GROUP_LINK =
 "https://chat.whatsapp.com/D56WlsW9WhUIgvPipoQIae?s=cl&p=a&iam=2";
 
 let profileData = null;
 
-/* ================= CN VALIDATION ================= */
+/* ===== CN VALIDATION ===== */
 
-// Normalisasi Unicode, karakter zero-width, dan spasi.
 function normalizeCN(text){
-  return String(text || "")
-    .normalize("NFKC")
-    .replace(/[\u200B-\u200D\uFEFF]/g,"")
-    .replace(/\s+/g," ")
-    .trim()
-    .toLowerCase();
+return String(text || "")
+.normalize("NFKC")
+.replace(/[\u200B-\u200D\uFEFF]/g,"")
+.replace(/\s+/g," ")
+.trim()
+.toLowerCase();
 }
 
-// Nama boleh panjang dan bebas.
-// Asalkan mengandung Ft XNR, otomatis lolos.
 function checkCN(cn){
-  return normalizeCN(cn).includes(normalizeCN(CN_REQUIRED));
+return normalizeCN(cn).includes(normalizeCN(CN_REQUIRED));
 }
 
 function checkBio(bio){
-  return normalizeCN(bio).includes(normalizeCN(BIO_REQUIRED));
+return normalizeCN(bio).includes(normalizeCN(BIO_REQUIRED));
 }
 
-/* ================= PROFILE API ================= */
+/* ===== TIKTOK API ===== */
 
 async function getTikTokProfile(username){
-  const url =
-    "https://www.searchapi.io/api/v1/search?engine=tiktok_profile"+
-    "&username="+encodeURIComponent(username)+
-    "&api_key="+encodeURIComponent(API_KEY);
 
-  const response = await fetch(url);
-  if(!response.ok) throw new Error("API gagal: "+response.status);
+const url =
+"https://www.searchapi.io/api/v1/search?engine=tiktok_profile&username="+
+encodeURIComponent(username);
 
-  const data = await response.json();
+const response = await fetch(url,{
+headers:{
+"Authorization":"Bearer "+API_KEY
+}
+});
 
-  // Ambil profil dari beberapa bentuk respons API.
-  const p = data.profile || data.user || data;
+const data = await response.json();
 
-  return {
-    username:p.username || username,
-    name:p.name || p.nickname || p.display_name || username,
-    bio:p.bio || p.signature || "",
-    avatar:p.avatar || p.avatar_url || p.profile_pic || ""
-  };
+if(!response.ok){
+throw new Error(data.error || "API Error "+response.status);
 }
 
-/* ================= NAVIGATION ================= */
+const p = data.profile || data.user || data;
+
+return {
+username:p.username || username,
+name:p.name || p.nickname || p.display_name || username,
+bio:p.bio || p.signature || "",
+avatar:p.avatar || p.avatar_url || p.profile_pic || ""
+};
+}
+
+/* ===== NAVIGATION ===== */
 
 function show(id){
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("preview").classList.add("hidden");
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById(id).classList.remove("hidden");
+["home","preview","result"].forEach(x=>{
+document.getElementById(x).classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
 }
+
+/* ===== START ===== */
 
 async function start(){
-  const username =
-    document.getElementById("username").value.trim().replace(/^@/,"");
 
-  const status = document.getElementById("homeStatus");
-  const btn = document.getElementById("startBtn");
+const username=document.getElementById("username")
+.value.trim().replace(/^@/,"");
 
-  if(!username){
-    status.textContent="Masukkan username TikTok terlebih dahulu.";
-    status.classList.remove("hidden");
-    return;
-  }
+const status=document.getElementById("homeStatus");
+const btn=document.getElementById("startBtn");
 
-  btn.disabled=true;
-  btn.textContent="Loading...";
-  status.classList.remove("hidden");
-  status.textContent="Mengambil data profil TikTok...";
-
-  try{
-    if(API_KEY === "M2fNT5GjpqArbboeB76zrr2pY"){
-      throw new Error("API key belum diisi. Kamu tetap bisa lanjut secara manual.");
-    }
-
-    profileData = await getTikTokProfile(username);
-
-    document.getElementById("displayName").textContent =
-      profileData.name || username;
-
-    document.getElementById("handle").textContent =
-      "@"+profileData.username;
-
-    document.getElementById("avatar").src =
-      profileData.avatar || "mascot.webp.jpeg";
-
-    // Isi otomatis dari API, tapi bisa diedit peserta.
-    document.getElementById("cn").value =
-      profileData.name || "";
-
-    document.getElementById("bio").value =
-      profileData.bio || "";
-
-    document.getElementById("apiNote").textContent =
-      "Profil berhasil dimuat. Periksa CN dan bio sebelum seleksi.";
-
-  }catch(error){
-    profileData = {username:username,name:username};
-
-    document.getElementById("displayName").textContent=username;
-    document.getElementById("handle").textContent="@"+username;
-    document.getElementById("avatar").src="mascot.webp.jpeg";
-    document.getElementById("cn").value="";
-    document.getElementById("bio").value="";
-
-    document.getElementById("apiNote").textContent =
-      "API belum berhasil mengambil profil. Isi CN dan bio secara manual. "+
-      error.message;
-  }
-
-  btn.disabled=false;
-  btn.textContent="Continue";
-  show("preview");
+if(!username){
+status.textContent="Masukkan username TikTok terlebih dahulu.";
+status.classList.remove("hidden");
+return;
 }
 
-/* ================= SELECTION ================= */
+btn.disabled=true;
+btn.textContent="Connecting...";
+status.classList.remove("hidden");
+status.innerHTML='<div class="loading"></div>Connecting to profile API...';
+
+try{
+
+if(API_KEY==="2fNT5GjpqArbboeB76zrr2pY"){
+throw new Error("API key belum diisi.");
+}
+
+profileData=await getTikTokProfile(username);
+
+document.getElementById("displayName").textContent=
+profileData.name;
+
+document.getElementById("handle").textContent=
+"@"+profileData.username;
+
+document.getElementById("avatar").src=
+profileData.avatar || "mascot.webp.jpeg";
+
+document.getElementById("cn").value=
+profileData.name || "";
+
+document.getElementById("bio").value=
+profileData.bio || "";
+
+document.getElementById("apiNote").innerHTML=
+'<span class="good">● PROFILE CONNECTED</span><br>'+
+'Profil berhasil dimuat. Silakan periksa CN dan bio.';
+
+}catch(error){
+
+profileData={username:username,name:username};
+
+document.getElementById("displayName").textContent=username;
+document.getElementById("handle").textContent="@"+username;
+document.getElementById("avatar").src="mascot.webp.jpeg";
+document.getElementById("cn").value="";
+document.getElementById("bio").value="";
+
+document.getElementById("apiNote").innerHTML=
+'<span class="pending">● MANUAL PROFILE MODE</span><br>'+
+'API tidak berhasil memuat profil. Isi CN dan bio secara manual.<br>'+
+error.message;
+}
+
+btn.disabled=false;
+btn.textContent="Continue →";
+
+show("preview");
+}
+
+/* ===== SELECTION ===== */
 
 function check(){
-  const cn = document.getElementById("cn").value;
-  const bio = document.getElementById("bio").value;
-  const reason = document.getElementById("reason").value;
 
-  const cnValid = checkCN(cn);
-  const bioValid = checkBio(bio);
+const cn=document.getElementById("cn").value;
+const bio=document.getElementById("bio").value;
+const reason=document.getElementById("reason").value;
 
-  show("result");
+const cnValid=checkCN(cn);
+const bioValid=checkBio(bio);
 
-  document.getElementById("joinArea").classList.add("hidden");
-  document.getElementById("pendingArea").classList.add("hidden");
-  document.getElementById("failedArea").classList.add("hidden");
+show("result");
 
-  // Peserta menunggu tanggal ganti nama.
-  if(reason === "Masih menunggu tanggal ganti nama biar bisa masuk terus"){
-    document.getElementById("resultTitle").textContent="Pending Selection";
-    document.getElementById("resultDesc").textContent=
-      "Seleksi kamu belum selesai. Admin akan membantu proses selanjutnya.";
+["joinArea","pendingArea","failedArea"].forEach(id=>{
+document.getElementById(id).classList.add("hidden");
+});
 
-    document.getElementById("resultStatus").innerHTML=
-      '<span class="wait">STATUS: MENUNGGU ADMIN</span><br>'+
-      'Alasan: '+reason;
+const title=document.getElementById("resultTitle");
+const desc=document.getElementById("resultDesc");
+const status=document.getElementById("resultStatus");
+const icon=document.getElementById("resultIcon");
 
-    document.getElementById("pendingArea").classList.remove("hidden");
-    return;
-  }
+if(reason==="Masih menunggu tanggal ganti nama biar bisa masuk terus"){
 
-  // CN dan bio sesuai.
-  if(cnValid && bioValid){
-    document.getElementById("resultTitle").textContent="Selection Approved";
-    document.getElementById("resultDesc").textContent=
-      "Selamat! Profil kamu sudah memenuhi persyaratan Xionara Community.";
+title.textContent="Selection Pending";
+desc.textContent="Profil kamu sedang menunggu konfirmasi admin.";
+icon.textContent="◷";
 
-    document.getElementById("resultStatus").innerHTML=
-      '<span class="ok">STATUS: LOLOS SELEKSI</span><br>'+
-      'CN dan bio memenuhi persyaratan.';
+status.innerHTML=
+'<span class="pending">● WAITING FOR ADMIN</span><br>'+
+'Alasan: '+reason;
 
-    document.getElementById("joinArea").classList.remove("hidden");
-    return;
-  }
-
-  // Ada yang belum sesuai.
-  document.getElementById("resultTitle").textContent="Selection Failed";
-  document.getElementById("resultDesc").textContent=
-    "Masih ada persyaratan yang belum sesuai. Periksa kembali CN dan bio kamu.";
-
-  let message = "";
-
-  if(!cnValid){
-    message += '<span class="bad">CN BELUM SESUAI</span><br>'+
-      'CN wajib mengandung: '+CN_REQUIRED+'<br><br>';
-  }else{
-    message += '<span class="ok">CN SESUAI</span><br><br>';
-  }
-
-  if(!bioValid){
-    message += '<span class="bad">BIO BELUM SESUAI</span><br>'+
-      'Bio harus mengandung: '+BIO_REQUIRED;
-  }else{
-    message += '<span class="ok">BIO SESUAI</span>';
-  }
-
-  document.getElementById("resultStatus").innerHTML=message;
-  document.getElementById("failedArea").classList.remove("hidden");
+document.getElementById("pendingArea").classList.remove("hidden");
+return;
 }
 
-/* ================= BUTTONS ================= */
+if(cnValid && bioValid){
+
+title.textContent="Identity Verified";
+desc.textContent="Selamat! Kamu memenuhi persyaratan Xionara Community.";
+icon.textContent="✓";
+
+status.innerHTML=
+'<span class="good">● SELECTION APPROVED</span><br>'+
+'CN dan bio memenuhi persyaratan.';
+
+document.getElementById("joinArea").classList.remove("hidden");
+return;
+}
+
+title.textContent="Verification Failed";
+desc.textContent="Beberapa persyaratan belum sesuai. Periksa kembali.";
+icon.textContent="!";
+
+let message="";
+
+if(!cnValid){
+message+='<span class="bad">● CN NOT VERIFIED</span><br>'+
+'CN harus mengandung '+CN_REQUIRED+'<br><br>';
+}else{
+message+='<span class="good">● CN VERIFIED</span><br><br>';
+}
+
+if(!bioValid){
+message+='<span class="bad">● BIO NOT VERIFIED</span><br>'+
+'Bio harus mengandung '+BIO_REQUIRED;
+}else{
+message+='<span class="good">● BIO VERIFIED</span>';
+}
+
+status.innerHTML=message;
+document.getElementById("failedArea").classList.remove("hidden");
+}
+
+/* ===== ACTIONS ===== */
 
 function joinGroup(){
-  window.open(GROUP_LINK,"_blank");
+window.open(GROUP_LINK,"_blank");
 }
 
 function contactAdmin(){
-  const username =
-    document.getElementById("username").value.trim();
 
-  const message =
-    "Halo Admin Xionara, saya ingin bantuan seleksi member.\n"+
-    "Username TikTok: "+username;
+const username=document.getElementById("username").value.trim();
 
-  window.open(
-    "https://wa.me/"+ADMIN_WA+
-    "?text="+encodeURIComponent(message),
-    "_blank"
-  );
+const message=
+"Halo Admin Xionara, saya ingin bantuan seleksi member.\n"+
+"Username TikTok: "+username;
+
+window.open(
+"https://wa.me/"+ADMIN_WA+
+"?text="+encodeURIComponent(message),
+"_blank"
+);
 }
 
 function back(){
-  show("home");
+show("home");
 }
 
 function resetPage(){
-  document.getElementById("username").value="";
-  document.getElementById("cn").value="";
-  document.getElementById("bio").value="";
-  document.getElementById("reason").value="";
-  profileData=null;
-  show("home");
+document.getElementById("username").value="";
+document.getElementById("cn").value="";
+document.getElementById("bio").value="";
+document.getElementById("reason").value="";
+profileData=null;
+show("home");
 }
 </script>
 </body>
