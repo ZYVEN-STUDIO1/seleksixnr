@@ -5,70 +5,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080912">
-
-<title>Xionara — Seleksi Marga</title>
+<title>Xionara — Seleksi Anggota</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --purple:#a78bfa;
-  --blue:#7dd3fc;
-  --glass:rgba(255,255,255,.07);
-  --stroke:rgba(255,255,255,.14);
+:root{
+  --purple:#b5a0ff;
+  --blue:#91dcff;
+  --glass:rgba(255,255,255,.065);
+  --stroke:rgba(255,255,255,.13);
+  --muted:#9294af;
 }
 
-* {
+*{
   margin:0;
   padding:0;
   box-sizing:border-box;
 }
 
-body {
-  min-height:100vh;
+body{
   font-family:Inter,sans-serif;
   color:white;
   background:#080912;
+  min-height:100vh;
   overflow-x:hidden;
 }
 
-#bg {
+#bg{
   position:fixed;
   inset:-10%;
   z-index:-2;
   background:
-    radial-gradient(ellipse at 15% 15%,#44286b,transparent 42%),
+    radial-gradient(ellipse at 15% 15%,#49336d,transparent 40%),
     radial-gradient(ellipse at 90% 65%,#163c60,transparent 40%),
     radial-gradient(ellipse at 50% 100%,#231b43,transparent 50%),
     #080912;
   animation:bgmove 12s ease-in-out infinite alternate;
 }
 
-@keyframes bgmove {
-  to {
-    filter:hue-rotate(20deg);
-    transform:scale(1.06);
-  }
+@keyframes bgmove{
+  to{filter:hue-rotate(20deg);transform:scale(1.06)}
 }
 
-#particles {
+#particles{
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
 }
 
-.glass {
+.glass{
   background:rgba(255,255,255,.055);
   border:1px solid var(--stroke);
   backdrop-filter:blur(28px) saturate(150%);
   -webkit-backdrop-filter:blur(28px) saturate(150%);
-  box-shadow:
-    inset 0 1px #ffffff12,
-    0 30px 80px #0003;
+  box-shadow:inset 0 1px #ffffff12,0 25px 80px #0003;
 }
 
-nav {
+nav{
   width:min(1100px,92%);
   margin:auto;
   padding:25px 0;
@@ -77,26 +72,26 @@ nav {
   justify-content:space-between;
 }
 
-.logo {
-  font-size:23px;
+.logo{
+  font-size:22px;
   font-weight:900;
   letter-spacing:4px;
 }
 
-.logo span {
+.logo span{
   color:var(--purple);
 }
 
-.online {
+.online{
   display:flex;
   gap:9px;
   align-items:center;
-  color:#a5a6bc;
   font-size:10px;
   letter-spacing:2px;
+  color:#a5a6bc;
 }
 
-.online i {
+.online i{
   width:7px;
   height:7px;
   border-radius:50%;
@@ -104,424 +99,416 @@ nav {
   box-shadow:0 0 15px #6effbd;
 }
 
-main {
+main{
   width:min(1100px,92%);
   margin:auto;
+  padding:35px 0 70px;
+}
+
+.page{
+  display:none;
+  animation:pagein .65s ease;
+}
+
+.page.active{
+  display:block;
+}
+
+@keyframes pagein{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
   display:grid;
   grid-template-columns:1fr 1fr;
+  gap:60px;
   align-items:center;
-  gap:65px;
-  min-height:80vh;
-  padding:35px 0 75px;
 }
 
-.eyebrow {
+.eyebrow{
+  color:#c4b5fd;
   font-size:10px;
   letter-spacing:4px;
-  color:#c4b5fd;
   font-weight:700;
-  margin-bottom:22px;
+  margin-bottom:23px;
 }
 
-h1 {
-  font-size:clamp(45px,6vw,78px);
+h1{
+  font-size:clamp(45px,6vw,76px);
   line-height:.98;
   letter-spacing:-4px;
   font-weight:900;
 }
 
-h1 span {
-  background:linear-gradient(
-    110deg,#c4b5fd,#7dd3fc,#e9b5ff
-  );
+h1 span{
+  background:linear-gradient(110deg,#c4b5fd,#7dd3fc,#e9b5ff);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
 }
 
-.desc {
-  color:#9d9fb7;
+.desc{
+  color:var(--muted);
   font-size:13px;
   line-height:1.9;
-  margin-top:24px;
-  max-width:390px;
+  margin-top:23px;
+  max-width:400px;
 }
 
-/* MASKOT */
-
-.mascot-hero {
+.mascot{
   position:relative;
+  max-width:350px;
   width:100%;
-  max-width:340px;
-  margin:30px 0;
-  border-radius:25px;
+  margin:30px auto;
+  border-radius:27px;
   overflow:hidden;
-  border:1px solid #ffffff25;
-  box-shadow:0 25px 70px #0005;
-  animation:floatMascot 5s ease-in-out infinite;
+  border:1px solid #ffffff28;
+  box-shadow:0 25px 80px #0006;
+  animation:floating 5s ease-in-out infinite;
 }
 
-.mascot-hero img {
-  display:block;
+.mascot img{
   width:100%;
-  height:auto;
+  display:block;
 }
 
-.mascot-glass {
+.mascot-info{
   position:absolute;
-  bottom:15px;
   left:15px;
   right:15px;
-  padding:16px;
+  bottom:15px;
+  padding:17px;
   border-radius:17px;
   background:#ffffff20;
-  border:1px solid #ffffff35;
+  border:1px solid #ffffff30;
   backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
 }
 
-.mascot-glass span {
-  font-size:10px;
+.mascot-info small{
   letter-spacing:3px;
-  color:white;
+  font-size:9px;
+  color:#d8ccff;
 }
 
-.mascot-glass p {
-  margin-top:7px;
+.mascot-info p{
+  margin-top:8px;
   font-size:13px;
-  font-weight:700;
+  font-weight:800;
 }
 
-@keyframes floatMascot {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-8px)}
+@keyframes floating{
+  50%{transform:translateY(-9px)}
 }
 
-/* FORM */
-
-.panel {
-  margin-top:32px;
-  padding:23px;
+.panel{
   border-radius:24px;
+  padding:25px;
+  margin-top:30px;
 }
 
-label {
+label{
   display:block;
+  color:#b6b6ca;
   font-size:10px;
   letter-spacing:2px;
-  color:#b6b6ca;
   margin-bottom:12px;
 }
 
-input {
+input,textarea{
   width:100%;
-  border:1px solid #ffffff20;
-  border-radius:14px;
   padding:16px;
+  border-radius:14px;
+  border:1px solid #ffffff20;
   background:#ffffff08;
   color:white;
   outline:none;
+  font-family:Inter,sans-serif;
   transition:.3s;
 }
 
-input:focus {
-  border-color:#a78bfa;
-  box-shadow:0 0 25px #a78bfa22;
+input:focus,textarea:focus{
+  border-color:#b5a0ff;
+  box-shadow:0 0 20px #a78bfa20;
 }
 
-input::placeholder {
+input::placeholder,textarea::placeholder{
   color:#72748e;
 }
 
-button {
-  font-family:inherit;
+button{
+  font-family:Inter,sans-serif;
   cursor:pointer;
   transition:.25s;
 }
 
-.primary {
-  margin-top:15px;
+.primary{
   width:100%;
+  margin-top:16px;
   padding:17px;
-  border:none;
+  border:0;
   border-radius:14px;
-  color:#11111d;
+  color:#10111b;
   background:linear-gradient(110deg,#c4b5fd,#7dd3fc);
-  font-weight:800;
   font-size:12px;
+  font-weight:900;
   letter-spacing:1px;
-  box-shadow:0 8px 30px #8b5cf633;
+  box-shadow:0 10px 35px #8b5cf633;
 }
 
-.primary:hover {
+.primary:hover{
   transform:translateY(-3px);
-  box-shadow:0 15px 40px #8b5cf644;
+  box-shadow:0 15px 45px #8b5cf644;
 }
 
-.primary:active {
+.primary:active{
   transform:scale(.97);
 }
 
-.primary:disabled {
-  opacity:.6;
-  cursor:wait;
+.secondary{
+  width:100%;
+  padding:15px;
+  border:1px solid #ffffff20;
+  border-radius:14px;
+  background:#ffffff08;
+  color:white;
+  font-size:11px;
+  font-weight:700;
 }
 
-.disclaimer {
-  color:#72748e;
+.secondary:hover{
+  background:#ffffff15;
+}
+
+.note{
   text-align:center;
+  color:#777992;
   font-size:10px;
+  line-height:1.7;
   margin-top:15px;
 }
 
-/* KARTU IDENTITAS */
+/* PREVIEW */
 
-.card-area {
-  perspective:1200px;
-}
-
-.idcard {
-  position:relative;
-  width:100%;
-  aspect-ratio:1.58;
-  overflow:hidden;
-  border-radius:27px;
-  padding:27px;
-  background:
-    radial-gradient(circle at 85% 10%,#a78bfa35,transparent 40%),
-    radial-gradient(circle at 10% 100%,#7dd3fc25,transparent 45%),
-    linear-gradient(140deg,#27223c,#101625 60%,#202b40);
-  border:1px solid #ffffff2c;
-  box-shadow:0 35px 100px #0008,inset 0 1px #ffffff22;
-  transform-style:preserve-3d;
-  transition:transform .15s;
-}
-
-.idcard::before {
-  content:"";
-  position:absolute;
-  inset:-100%;
-  background:linear-gradient(
-    120deg,
-    transparent 43%,
-    #ffffff05 48%,
-    #ffffff27 50%,
-    #ffffff06 52%,
-    transparent 58%
-  );
-  transform:rotate(25deg);
-  animation:shine 7s linear infinite;
-  pointer-events:none;
-}
-
-@keyframes shine {
-  to {transform:translateX(100%) rotate(25deg)}
-}
-
-/* WATERMARK MASKOT */
-
-.card-mascot {
-  position:absolute;
-  right:-25px;
-  bottom:-35px;
-  width:65%;
-  height:auto;
-  opacity:.15;
-  border-radius:20px;
-  pointer-events:none;
-  z-index:1;
-  mix-blend-mode:screen;
-}
-
-.card-top,
-.card-body,
-.card-bottom {
-  position:relative;
-  z-index:2;
-}
-
-.card-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.card-brand {
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:4px;
-}
-
-.card-brand small {
-  display:block;
-  font-size:8px;
-  color:#999bb5;
-  margin-top:5px;
-  letter-spacing:2px;
-}
-
-.chip {
-  width:37px;
-  height:28px;
-  border-radius:7px;
-  border:1px solid #ffffff45;
-  background:linear-gradient(135deg,#ffffff2a,#ffffff06);
-  position:relative;
-}
-
-.chip::after {
-  content:"";
-  position:absolute;
-  inset:8px 0;
-  border-top:1px solid #ffffff25;
-  border-bottom:1px solid #ffffff25;
-}
-
-.card-body {
-  margin-top:37px;
-}
-
-.card-label {
-  font-size:9px;
-  color:#9fa1b9;
-  letter-spacing:3px;
-}
-
-.marga {
-  font-size:clamp(25px,4vw,45px);
-  font-weight:900;
-  letter-spacing:-1px;
-  margin-top:8px;
-  background:linear-gradient(100deg,#fff,#c4b5fd,#7dd3fc);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-.nickname {
-  color:#c4b5fd;
-  font-size:12px;
-  margin-top:7px;
-}
-
-.card-bottom {
-  position:absolute;
-  left:27px;
-  right:27px;
-  bottom:24px;
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-}
-
-.id-number {
-  font-size:9px;
-  color:#a3a5bd;
-  letter-spacing:2px;
-}
-
-.rarity {
-  font-size:9px;
-  letter-spacing:1px;
-  font-weight:800;
-  border:1px solid #ffffff25;
-  background:#ffffff10;
-  padding:8px 11px;
-  border-radius:30px;
-}
-
-.card-actions {
-  display:flex;
-  gap:10px;
-  margin-top:16px;
-}
-
-.card-actions button {
-  flex:1;
-  padding:13px;
-  color:white;
-  background:#ffffff09;
-  border:1px solid #ffffff20;
-  border-radius:13px;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-.card-actions button:hover {
-  background:#ffffff17;
-  transform:translateY(-2px);
-}
-
-.hint {
+.preview-head{
   text-align:center;
-  color:#74758f;
+  margin-bottom:35px;
+}
+
+.preview-head h2{
+  font-size:clamp(30px,5vw,48px);
+  letter-spacing:-2px;
+  margin-bottom:13px;
+}
+
+.preview-head p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.preview-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  align-items:start;
+}
+
+.box{
+  padding:25px;
+  border-radius:24px;
+}
+
+.box-title{
+  font-size:11px;
+  letter-spacing:2px;
+  color:#c4b5fd;
+  margin-bottom:23px;
+  font-weight:800;
+}
+
+.profile{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding-bottom:22px;
+  border-bottom:1px solid #ffffff12;
+  margin-bottom:22px;
+}
+
+.avatar{
+  width:48px;
+  height:48px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(135deg,#a78bfa,#5ca9d8);
+  box-shadow:0 10px 25px #a78bfa25;
+}
+
+.profile h3{
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+.profile p{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.profile-link{
+  display:inline-block;
+  margin-top:12px;
+  color:#9edfff;
+  font-size:11px;
+  text-decoration:none;
+}
+
+.profile-link:hover{
+  text-decoration:underline;
+}
+
+.requirement{
+  margin-bottom:17px;
+  padding:17px;
+  border-radius:17px;
+  background:#ffffff06;
+  border:1px solid #ffffff12;
+}
+
+.req-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:13px;
+}
+
+.req-top span{
   font-size:10px;
   letter-spacing:2px;
+  font-weight:800;
+}
+
+.status{
+  font-size:9px;
+  padding:6px 10px;
+  border-radius:30px;
+  background:#ffffff10;
+  color:#b7b8cc;
+}
+
+.status.pass{
+  background:#43e6a51a;
+  color:#70f0b9;
+  border:1px solid #43e6a530;
+}
+
+.status.fail{
+  background:#ff6c7b1a;
+  color:#ff9da9;
+  border:1px solid #ff6c7b30;
+}
+
+.status.wait{
+  background:#ffd66e15;
+  color:#ffd66e;
+  border:1px solid #ffd66e30;
+}
+
+.req-text{
+  font-size:12px;
+  font-weight:700;
+  color:#e5e2ff;
+  overflow-wrap:anywhere;
+}
+
+.req-desc{
+  color:#8587a2;
+  font-size:10px;
+  line-height:1.7;
+  margin-top:8px;
+}
+
+.admin-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.admin{
+  padding:14px;
+  border:1px solid #ffffff12;
+  background:#ffffff06;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  color:#d7d8e9;
+}
+
+.admin-icon{
+  width:28px;
+  height:28px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:10px;
+  font-weight:900;
+  color:#d9caff;
+  background:#a78bfa20;
+  border:1px solid #a78bfa25;
+}
+
+.result{
   margin-top:20px;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  border:1px solid #ffffff15;
+  background:#ffffff05;
 }
 
-.reveal {
-  animation:reveal .8s cubic-bezier(.2,.8,.2,1) forwards;
+.result h3{
+  font-size:14px;
+  margin-bottom:9px;
 }
 
-@keyframes reveal {
-  0% {
-    opacity:0;
-    transform:translateY(30px) scale(.9) rotateX(10deg);
-  }
-  70% {
-    opacity:1;
-    transform:translateY(-5px) scale(1.02);
-  }
-  100% {
-    opacity:1;
-    transform:translateY(0) scale(1);
-  }
+.result p{
+  font-size:11px;
+  line-height:1.8;
+  color:var(--muted);
 }
 
-.legendary {
-  border-color:#ffe39b88;
-  box-shadow:0 0 50px #ffdb7b22,0 35px 100px #0008;
+.result.pass{
+  border-color:#43e6a530;
+  background:#43e6a508;
 }
 
-.legendary .rarity {
-  color:#ffe49a;
-  border-color:#f7d77866;
-  background:#f6c74b16;
+.result.fail{
+  border-color:#ff6c7b30;
+  background:#ff6c7b08;
 }
 
-.epic .rarity {
-  color:#d7a8ff;
-  border-color:#d7a8ff55;
+.result.wait{
+  border-color:#ffd66e30;
+  background:#ffd66e08;
 }
 
-.rare .rarity {
-  color:#7dd3fc;
-  border-color:#7dd3fc55;
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:22px;
 }
 
-/* SCANNING */
-
-.scan {
-  position:absolute;
-  inset:0;
-  z-index:3;
-  pointer-events:none;
-  background:linear-gradient(
-    transparent 40%,
-    #a78bfa22 50%,
-    #7dd3fc55 52%,
-    transparent 60%
-  );
-  animation:scanning 1.2s linear infinite;
+.actions button{
+  flex:1;
 }
 
-@keyframes scanning {
-  from {transform:translateY(-100%)}
-  to {transform:translateY(100%)}
-}
-
-footer {
+footer{
   padding:25px;
   text-align:center;
   color:#656780;
@@ -529,9 +516,9 @@ footer {
   letter-spacing:3px;
 }
 
-.toast {
+.toast{
   position:fixed;
-  bottom:30px;
+  bottom:25px;
   left:50%;
   transform:translate(-50%,20px);
   padding:14px 22px;
@@ -542,56 +529,47 @@ footer {
   font-size:12px;
   opacity:0;
   transition:.3s;
+  z-index:20;
   pointer-events:none;
-  z-index:10;
+  white-space:nowrap;
 }
 
-.toast.show {
+.toast.show{
   opacity:1;
   transform:translate(-50%,0);
 }
 
-@media(max-width:800px) {
-  main {
+@media(max-width:800px){
+  .hero,.preview-grid{
     grid-template-columns:1fr;
-    gap:45px;
-    padding-top:25px;
+    gap:30px;
   }
 
-  .card-area {
-    width:100%;
-    max-width:550px;
-    margin:auto;
+  h1{
+    letter-spacing:-2px;
   }
 
-  h1 {letter-spacing:-2px}
-
-  .mascot-hero {
+  .mascot{
     max-width:270px;
   }
 
-  .idcard {padding:22px}
-  .card-body {margin-top:25px}
+  main{
+    padding-top:20px;
+  }
 
-  .card-bottom {
-    left:22px;
-    right:22px;
-    bottom:20px;
+  .box{
+    padding:20px;
   }
 }
 
-@media(max-width:380px) {
-  .idcard {padding:17px}
-  .card-body {margin-top:20px}
-
-  .card-bottom {
-    left:17px;
-    right:17px;
-    bottom:15px;
+@media(max-width:380px){
+  .admin-list{
+    grid-template-columns:1fr;
   }
 
-  .card-brand {font-size:11px}
-  .marga {font-size:27px}
+  .actions{
+    flex-direction:column;
+  }
 }
 </style>
 </head>
@@ -603,105 +581,235 @@ footer {
 
 <nav>
   <div class="logo">X<span>IONARA</span></div>
-  <div class="online"><i></i> SISTEM AKTIF</div>
+  <div class="online"><i></i> SELEKSI ANGGOTA</div>
 </nav>
 
 <main>
 
-<section>
+<!-- HALAMAN PENDAFTARAN -->
 
-  <div class="eyebrow">XIONARA / SELEKSI ANGGOTA</div>
+<section class="page active" id="registerPage">
 
-  <h1>Temukan<br><span>identitasmu.</span></h1>
+  <div class="hero">
 
-  <p class="desc">
-    Admin Xionara :Raul.Kayeye,Marvel,Kyyris,Zen,dll.
-  </p>
+    <div>
 
-  <div class="mascot-hero">
-    <img src="mascot.webp.jpeg" alt="Maskot Xionara">
+      <div class="eyebrow">XIONARA / COMMUNITY</div>
 
-    <div class="mascot-glass">
-      <span>XIONARA COMMUNITY</span>
-      <p>Temukan identitasmu.</p>
+      <h1>Temukan<br><span>identitasmu.</span></h1>
+
+      <p class="desc">
+        Satu nama, satu identitas, satu komunitas.
+        Masukkan username TikTok kamu untuk memulai
+        proses seleksi anggota Xionara.
+      </p>
+
+      <div class="panel glass">
+
+        <label for="username">USERNAME TIKTOK</label>
+
+        <input
+          id="username"
+          placeholder="@username"
+          maxlength="40"
+          autocomplete="off"
+        >
+
+        <button class="primary" id="startBtn">
+          MULAI SELEKSI →
+        </button>
+
+        <div class="note">
+          Setelah melanjutkan, kamu akan masuk ke halaman
+          preview admin dan pemeriksaan persyaratan.
+        </div>
+
+      </div>
+
     </div>
-  </div>
 
-  <div class="panel glass">
+    <div class="mascot">
 
-    <label for="nickname">NAMA PANGGILAN</label>
+      <img src="mascot.webp.jpeg" alt="Maskot Xionara">
 
-    <input
-      id="nickname"
-      maxlength="20"
-      placeholder="Masukkan nama panggilan..."
-      autocomplete="off"
-    >
+      <div class="mascot-info">
+        <small>XIONARA COMMUNITY</small>
+        <p>Setiap anggota punya cerita.</p>
+      </div>
 
-    <button class="primary" id="selectBtn">
-      ✦ DAFTAR & TEMUKAN MARGA
-    </button>
-
-    <div class="disclaimer">
-      Satu nama. Satu identitas. Xionara.
     </div>
 
   </div>
 
 </section>
 
-<section class="card-area">
+<!-- HALAMAN PREVIEW ADMIN -->
 
-  <div class="idcard" id="card">
+<section class="page" id="previewPage">
 
-    <img src="mascot.webp.jpeg"
-         class="card-mascot"
-         alt="Maskot Xionara">
+  <div class="preview-head">
 
-    <div class="card-top">
+    <div class="eyebrow">XIONARA / PREVIEW ADMIN</div>
 
-      <div class="card-brand">
-        XIONARA
-        <small>KARTU ANGGOTA / 2026</small>
-      </div>
+    <h2>Halo, <span id="previewName">anggota</span>.</h2>
 
-      <div class="chip"></div>
-
-    </div>
-
-    <div class="card-body">
-
-      <div class="card-label">MARGA RESMI</div>
-
-      <div class="marga" id="marga">XIONARA</div>
-
-      <div class="nickname" id="nameResult">
-        Menunggu anggota baru...
-      </div>
-
-    </div>
-
-    <div class="card-bottom">
-
-      <div class="id-number" id="idNumber">
-        XNR / ID — XXXXX
-      </div>
-
-      <div class="rarity" id="rarity">
-        BELUM TERDAFTAR
-      </div>
-
-    </div>
+    <p>
+      Periksa persyaratan sebelum mengajukan pendaftaran.<br>
+      Pastikan CN dan bio sudah sesuai dengan ketentuan.
+    </p>
 
   </div>
 
-  <div class="hint" id="hint">
-    IDENTITASMU MENUNGGU UNTUK DITEMUKAN
-  </div>
+  <div class="preview-grid">
 
-  <div class="card-actions">
-    <button id="copyBtn">SALIN IDENTITAS</button>
-    <button id="againBtn">↻ SELEKSI ULANG</button>
+    <!-- PROFIL DAN PERSYARATAN -->
+
+    <div class="box glass">
+
+      <div class="box-title">PROFIL PESERTA</div>
+
+      <div class="profile">
+
+        <div class="avatar" id="avatar">X</div>
+
+        <div>
+          <h3 id="profileName">@username</h3>
+          <p>Peserta seleksi Xionara</p>
+
+          <a
+            class="profile-link"
+            id="profileLink"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buka profil TikTok ↗
+          </a>
+        </div>
+
+      </div>
+
+      <div class="box-title">PERSYARATAN ANGGOTA</div>
+
+      <div class="requirement">
+
+        <div class="req-top">
+          <span>COMMUNITY NAME</span>
+          <div class="status wait" id="cnStatus">MENUNGGU</div>
+        </div>
+
+        <div class="req-text">𝗙𝗧 𝗫𝗡𝗥</div>
+
+        <div class="req-desc">
+          CN akun harus sesuai dengan nama komunitas
+          yang sudah ditentukan.
+        </div>
+
+      </div>
+
+      <div class="requirement">
+
+        <div class="req-top">
+          <span>BIO TIKTOK</span>
+          <div class="status wait" id="bioStatus">MENUNGGU</div>
+        </div>
+
+        <div class="req-text">part of xionara community</div>
+
+        <div class="req-desc">
+          Bio akun harus mencantumkan kalimat
+          yang sesuai dengan ketentuan Xionara.
+        </div>
+
+      </div>
+
+      <div class="note">
+        Pemeriksaan di bawah ini berdasarkan teks yang
+        kamu masukkan. Website belum membaca profil TikTok
+        secara langsung melalui API.
+      </div>
+
+      <div style="margin-top:23px">
+
+        <label for="cnInput">MASUKKAN CN TIKTOK</label>
+
+        <input
+          id="cnInput"
+          placeholder="Tempel CN TikTok di sini"
+        >
+
+      </div>
+
+      <div style="margin-top:17px">
+
+        <label for="bioInput">MASUKKAN BIO TIKTOK</label>
+
+        <textarea
+          id="bioInput"
+          rows="3"
+          placeholder="Tempel bio TikTok di sini"
+        ></textarea>
+
+      </div>
+
+      <button class="primary" id="checkBtn">
+        PERIKSA PERSYARATAN
+      </button>
+
+    </div>
+
+    <!-- ADMIN DAN STATUS -->
+
+    <div class="box glass">
+
+      <div class="box-title">ADMIN XIONARA</div>
+
+      <div class="admin-list">
+
+        <div class="admin"><div class="admin-icon">R</div>Raul</div>
+        <div class="admin"><div class="admin-icon">Z</div>Zen</div>
+        <div class="admin"><div class="admin-icon">K</div>kayeye</div>
+        <div class="admin"><div class="admin-icon">M</div>Marvel</div>
+        <div class="admin"><div class="admin-icon">W</div>Wanzzy</div>
+        <div class="admin"><div class="admin-icon">K</div>Kyyris</div>
+        <div class="admin"><div class="admin-icon">R</div>Ryuu</div>
+
+      </div>
+
+      <div class="result wait" id="result">
+
+        <h3>Menunggu pemeriksaan</h3>
+
+        <p>
+          Lengkapi CN dan bio terlebih dahulu untuk
+          mengetahui apakah persyaratan sudah sesuai.
+        </p>
+
+      </div>
+
+      <button class="primary" id="contactBtn" disabled
+        style="opacity:.45">
+        KONFIRMASI KE ADMIN
+      </button>
+
+      <div class="note">
+        Hasil pemeriksaan teks bukan persetujuan resmi.
+        Admin tetap menentukan kelulusan akhir.
+      </div>
+
+      <div class="actions">
+
+        <button class="secondary" id="backBtn">
+          ← KEMBALI
+        </button>
+
+        <button class="secondary" id="resetBtn">
+          RESET
+        </button>
+
+      </div>
+
+    </div>
+
   </div>
 
 </section>
@@ -709,362 +817,317 @@ footer {
 </main>
 
 <footer>
-  XIONARA · SISTEM SELEKSI MARGA
+  XIONARA · COMMUNITY SELECTION SYSTEM
 </footer>
 
-<div class="toast" id="toast">
-  Identitas berhasil dibuat!
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
 
-// NOMOR ADMIN WHATSAPP
+// ================================
+// KONFIGURASI
+// ================================
+
+// Nomor WhatsApp admin
 const ADMIN = "6285782195122";
+
+// Persyaratan resmi
+const REQUIRED_CN = "𝗙𝗧 𝗫𝗡𝗥";
+const REQUIRED_BIO = "part of xionara community";
+
+// Daftar admin
+const ADMINS = [
+  "Raul",
+  "Zen",
+  "kayeye",
+  "Marvel",
+  "Wanzzy",
+  "Kyyris",
+  "Ryuu"
+];
+
+let username = "";
+let passed = false;
 
 const $ = id => document.getElementById(id);
 
-const ranks = [
-  {name:"INITIATE", rarity:"UMUM", cls:"", weight:40},
-  {name:"MEMBER", rarity:"UMUM", cls:"", weight:25},
-  {name:"ELITE", rarity:"LANGKA", cls:"rare", weight:18},
-  {name:"VANGUARD", rarity:"LANGKA", cls:"rare", weight:10},
-  {name:"ASCENDANT", rarity:"EPIC", cls:"epic", weight:5},
-  {name:"SOVEREIGN", rarity:"LEGENDARY", cls:"legendary", weight:2}
-];
+// ================================
+// NAVIGASI HALAMAN
+// ================================
 
-let current = null;
-let busy = false;
+function showPage(id){
 
-// RANDOM RANK
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
 
-function randomRank() {
-  const total = ranks.reduce((a,b) => a+b.weight,0);
-  let r = Math.random()*total;
+  $(id).classList.add("active");
 
-  for(const rank of ranks) {
-    r -= rank.weight;
-    if(r <= 0) return rank;
-  }
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 
-  return ranks[0];
 }
 
-// RANDOM ID
-
-function randomID() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let result = "";
-
-  for(let i=0;i<6;i++) {
-    result += chars[Math.floor(Math.random()*chars.length)];
-  }
-
-  return result;
-}
-
+// ================================
 // TOAST
+// ================================
 
-function toast(message) {
+function toast(message){
+
   $("toast").textContent = message;
   $("toast").classList.add("show");
 
-  setTimeout(() => {
+  setTimeout(()=>{
     $("toast").classList.remove("show");
-  },2200);
+  },2300);
+
 }
 
-// SELEKSI MARGA
+// ================================
+// MULAI SELEKSI
+// ================================
 
-function selectMarga(register = false) {
-  if(busy) return;
+$("startBtn").addEventListener("click",()=>{
 
-  const nickname = $("nickname").value.trim();
+  let value = $("username").value.trim();
 
-  if(!nickname) {
-    $("nickname").focus();
-    toast("Masukkan nama panggilan dulu!");
+  value = value.replace(/^@+/,"");
+
+  if(!value){
+
+    toast("Masukkan username TikTok dulu!");
+    $("username").focus();
     return;
+
   }
 
-  busy = true;
+  // Hindari karakter yang tidak sesuai username
+  if(!/^[a-zA-Z0-9._]+$/.test(value)){
 
-  const card = $("card");
-  const btn = $("selectBtn");
+    toast("Username TikTok tidak valid!");
+    return;
 
-  // Siapkan WhatsApp agar tidak terkena popup blocker
-  let waTab = null;
-
-  if(register) {
-    waTab = window.open("about:blank","_blank");
   }
 
-  btn.disabled = true;
-  btn.textContent = "SEDANG MEMILIH IDENTITAS...";
+  username = value;
 
-  card.className = "idcard";
+  $("previewName").textContent = "@" + username;
+  $("profileName").textContent = "@" + username;
+  $("avatar").textContent = username.charAt(0).toUpperCase();
 
-  $("hint").textContent = "SEDANG MENGANALISIS IDENTITAS...";
-  $("marga").textContent = "XIONARA";
-  $("nameResult").textContent = nickname;
-  $("idNumber").textContent = "XNR / ID — ??????";
-  $("rarity").textContent = "MEMPROSES";
+  $("profileLink").href =
+    "https://www.tiktok.com/@" + encodeURIComponent(username);
 
-  const scan = document.createElement("div");
-  scan.className = "scan";
-  card.appendChild(scan);
+  showPage("previewPage");
 
-  setTimeout(() => {
+});
 
-    const rank = randomRank();
+// ================================
+// PEMERIKSAAN CN DAN BIO
+// ================================
 
-    current = {
-      nickname,
-      marga:"XIONARA",
-      rank:rank.name,
-      rarity:rank.rarity,
-      id:randomID()
-    };
+function checkRequirements(){
 
-    card.className = "idcard " + rank.cls;
+  const cn = $("cnInput").value.trim();
+  const bio = $("bioInput").value.trim();
 
-    $("marga").textContent = current.marga;
-    $("nameResult").textContent = current.nickname;
-    $("idNumber").textContent = "XNR / ID — " + current.id;
-    $("rarity").textContent = current.rarity;
-    $("hint").textContent = "IDENTITAS BERHASIL DIBUAT";
+  // CN cocok jika sama persis
+  const cnPass = cn === REQUIRED_CN;
 
-    card.classList.add("reveal");
+  // Bio cocok tanpa membedakan huruf besar/kecil
+  const bioPass =
+    bio.toLowerCase().includes(REQUIRED_BIO.toLowerCase());
 
-    scan.remove();
+  setStatus("cnStatus",cnPass);
+  setStatus("bioStatus",bioPass);
 
-    btn.disabled = false;
-    btn.textContent = "✦ DAFTAR & TEMUKAN MARGA";
+  passed = cnPass && bioPass;
 
-    busy = false;
+  const result = $("result");
 
-    if(rank.rarity === "LEGENDARY") {
-      toast("LEGENDARY BERHASIL DIDAPAT!");
-      burst();
-    } else {
-      toast("Identitas Xionara berhasil dibuat!");
-    }
+  if(passed){
 
-    // LANGSUNG MENUJU ADMIN WHATSAPP
+    result.className = "result pass";
 
-    if(register) {
+    result.innerHTML = `
+      <h3>Persyaratan sesuai</h3>
+      <p>
+        CN dan bio yang kamu masukkan cocok
+        dengan ketentuan Xionara.<br>
+        Silakan lanjutkan konfirmasi ke admin.
+      </p>
+    `;
 
-      const message =
-        "Halo Admin Xionara! Saya ingin konfirmasi pendaftaran.\n\n" +
-        "Nama: " + current.nickname + "\n" +
-        "Marga: " + current.marga + "\n" +
-        "ID Anggota: " + current.id + "\n" +
-        "Rank: " + current.rank + "\n" +
-        "Rarity: " + current.rarity + "\n\n" +
-        "Mohon konfirmasi pendaftaran saya.";
+    $("contactBtn").disabled = false;
+    $("contactBtn").style.opacity = "1";
 
-      const waURL =
-        "https://wa.me/" + ADMIN +
-        "?text=" + encodeURIComponent(message);
+    toast("Pemeriksaan teks berhasil!");
 
-      if(waTab) {
-        waTab.location.href = waURL;
-      } else {
-        window.location.href = waURL;
-      }
+  }else{
 
-    }
+    result.className = "result fail";
 
-  },1600);
+    result.innerHTML = `
+      <h3>Persyaratan belum sesuai</h3>
+      <p>
+        Periksa kembali CN dan bio akun TikTok kamu.<br>
+        Pastikan teks yang dimasukkan sesuai
+        dengan ketentuan Xionara.
+      </p>
+    `;
+
+    $("contactBtn").disabled = true;
+    $("contactBtn").style.opacity = ".45";
+
+    toast("Ada persyaratan yang belum sesuai!");
+
+  }
+
 }
 
-// DAFTAR
+function setStatus(id,pass){
 
-$("selectBtn").addEventListener("click",() => {
-  selectMarga(true);
-});
+  const element = $(id);
 
-// SELEKSI ULANG
+  if(pass){
 
-$("againBtn").addEventListener("click",() => {
-  selectMarga(false);
-});
+    element.className = "status pass";
+    element.textContent = "SESUAI";
 
-// ENTER
+  }else{
 
-$("nickname").addEventListener("keydown",e => {
-  if(e.key === "Enter") selectMarga(true);
-});
+    element.className = "status fail";
+    element.textContent = "BELUM SESUAI";
 
-// SALIN IDENTITAS
+  }
 
-$("copyBtn").addEventListener("click",async () => {
+}
 
-  if(!current) {
-    toast("Daftar dulu untuk membuat identitas!");
+$("checkBtn").addEventListener("click",checkRequirements);
+
+// ================================
+// KONFIRMASI WHATSAPP
+// ================================
+
+$("contactBtn").addEventListener("click",()=>{
+
+  if(!passed){
+
+    toast("Periksa persyaratan terlebih dahulu!");
     return;
+
   }
 
-  const text =
-    "XIONARA\n" +
-    "Nama: " + current.nickname + "\n" +
-    "ID: " + current.id + "\n" +
-    "Rank: " + current.rank + "\n" +
-    "Rarity: " + current.rarity;
+  const message =
+    "Halo Admin Xionara, saya ingin konfirmasi seleksi anggota.\n\n" +
+    "Username TikTok: @" + username + "\n" +
+    "CN: " + REQUIRED_CN + "\n" +
+    "Bio: " + REQUIRED_BIO + "\n\n" +
+    "Saya sudah melakukan pemeriksaan persyaratan di website Xionara.\n" +
+    "Mohon verifikasi dan konfirmasi dari admin.\n\n" +
+    "Terima kasih.";
 
-  try {
-    await navigator.clipboard.writeText(text);
-    toast("Identitas berhasil disalin!");
-  } catch {
+  const url =
+    "https://wa.me/" + ADMIN +
+    "?text=" + encodeURIComponent(message);
 
-    const area = document.createElement("textarea");
-    area.value = text;
-
-    document.body.appendChild(area);
-    area.select();
-
-    document.execCommand("copy");
-    area.remove();
-
-    toast("Identitas berhasil disalin!");
-  }
-});
-
-// KARTU 3D
-
-const card = $("card");
-
-card.addEventListener("mousemove",e => {
-
-  if(innerWidth < 800) return;
-
-  const rect = card.getBoundingClientRect();
-
-  const x = (e.clientX-rect.left)/rect.width;
-  const y = (e.clientY-rect.top)/rect.height;
-
-  card.style.transform =
-    `rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*8}deg)`;
+  window.open(url,"_blank","noopener");
 
 });
 
-card.addEventListener("mouseleave",() => {
-  card.style.transform = "";
+// ================================
+// KEMBALI
+// ================================
+
+$("backBtn").addEventListener("click",()=>{
+  showPage("registerPage");
 });
 
-// PARTICLES
+// ================================
+// RESET
+// ================================
+
+$("resetBtn").addEventListener("click",()=>{
+
+  $("cnInput").value = "";
+  $("bioInput").value = "";
+
+  passed = false;
+
+  $("cnStatus").className = "status wait";
+  $("cnStatus").textContent = "MENUNGGU";
+
+  $("bioStatus").className = "status wait";
+  $("bioStatus").textContent = "MENUNGGU";
+
+  $("result").className = "result wait";
+
+  $("result").innerHTML = `
+    <h3>Menunggu pemeriksaan</h3>
+    <p>
+      Lengkapi CN dan bio terlebih dahulu untuk
+      mengetahui apakah persyaratan sudah sesuai.
+    </p>
+  `;
+
+  $("contactBtn").disabled = true;
+  $("contactBtn").style.opacity = ".45";
+
+  toast("Pemeriksaan direset!");
+
+});
+
+// ================================
+// PARTIKEL
+// ================================
 
 const canvas = $("particles");
 const ctx = canvas.getContext("2d");
 
 let particles = [];
 
-function resize() {
+function resize(){
 
-  canvas.width = innerWidth*devicePixelRatio;
-  canvas.height = innerHeight*devicePixelRatio;
+  canvas.width = innerWidth * devicePixelRatio;
+  canvas.height = innerHeight * devicePixelRatio;
 
-  canvas.style.width = innerWidth+"px";
-  canvas.style.height = innerHeight+"px";
+  canvas.style.width = innerWidth + "px";
+  canvas.style.height = innerHeight + "px";
 
-  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  ctx.setTransform(
+    devicePixelRatio,0,0,devicePixelRatio,0,0
+  );
 
-  particles = Array.from({length:45},() => ({
+  particles = Array.from({length:45},()=>({
+
     x:Math.random()*innerWidth,
     y:Math.random()*innerHeight,
-    r:Math.random()*1.8+.3,
+    r:Math.random()*1.7+.3,
     speed:Math.random()*.35+.1,
     alpha:Math.random()*.5+.1
+
   }));
 
 }
 
-function drawParticles() {
+function draw(){
 
   ctx.clearRect(0,0,innerWidth,innerHeight);
 
-  particles.forEach(p => {
+  particles.forEach(p=>{
 
     p.y -= p.speed;
 
-    if(p.y < -10) {
-      p.y = innerHeight+10;
+    if(p.y < -10){
+
+      p.y = innerHeight + 10;
       p.x = Math.random()*innerWidth;
+
     }
 
     ctx.beginPath();
     ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
 
-    ctx.fillStyle =
-      `rgba(190,180,255,${p.alpha})`;
-
-    ctx.fill();
-
-  });
-
-  requestAnimationFrame(drawParticles);
-}
-
-resize();
-drawParticles();
-
-window.addEventListener("resize",resize);
-
-// LEGENDARY BURST
-
-function burst() {
-
-  const colors = [
-    "#c4b5fd",
-    "#7dd3fc",
-    "#ffe49a",
-    "#fff"
-  ];
-
-  for(let i=0;i<65;i++) {
-
-    const p = document.createElement("div");
-
-    p.style.position = "fixed";
-    p.style.width = "5px";
-    p.style.height = "5px";
-    p.style.borderRadius = "50%";
-
-    p.style.background =
-      colors[Math.floor(Math.random()*colors.length)];
-
-    p.style.left = "50%";
-    p.style.top = "50%";
-    p.style.zIndex = "20";
-    p.style.pointerEvents = "none";
-
-    document.body.appendChild(p);
-
-    const angle = Math.random()*Math.PI*2;
-    const distance = Math.random()*260+80;
-
-    const dx = Math.cos(angle)*distance;
-    const dy = Math.sin(angle)*distance;
-
-    p.animate([
-      {
-        transform:"translate(0,0) scale(1)",
-        opacity:1
-      },
-      {
-        transform:`translate(${dx}px,${dy}px) scale(0)`,
-        opacity:0
-      }
-    ],{
-      duration:1000+Math.random()*700,
-      easing:"cubic-bezier(.1,.8,.3,1)"
-    });
-
-    setTimeout(() => p.remove(),1800);
-
-  }
-}
-
-</script>
-
-</body>
-</html>
+    ctx.fillS
