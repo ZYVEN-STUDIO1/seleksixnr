@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
 <title>Xionara Community</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#09090b;color:#f5f5f5;font-family:Inter,Arial,sans-serif;min-height:100vh}
@@ -38,7 +40,7 @@ button:disabled{opacity:.5;cursor:wait}
 .profile{display:flex;align-items:center;gap:15px;padding:14px;background:#ffffff05;border:1px solid #ffffff12;border-radius:17px;margin:18px 0}
 .avatar{width:62px;height:62px;border-radius:18px;object-fit:cover;background:#222}
 .profile h3{font-size:14px}
-.profile p{font-size:11px;color:#888;margin-top:5px}
+.profile p{font-size:11px;color:#888;margin-top:5px;overflow-wrap:anywhere}
 .tag{font-size:9px;color:#70d7a2;margin-top:8px}
 .status{padding:14px;background:#ffffff05;border:1px solid #ffffff12;border-radius:14px;font-size:11px;line-height:1.8;color:#ccc;margin-top:14px;overflow-wrap:anywhere}
 .good{color:#80e9b2}.bad{color:#ff9aaa}.pending{color:#ffd58c}
@@ -55,13 +57,17 @@ button:disabled{opacity:.5;cursor:wait}
 @keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
 <header>
 <div class="brand">
 <img src="mascot.webp.jpeg" alt="Mascot">
-<div><div class="brand-name">XIONARA</div><div class="brand-sub">COMMUNITY</div></div>
+<div>
+<div class="brand-name">XIONARA</div>
+<div class="brand-sub">COMMUNITY</div>
+</div>
 </div>
 <div class="online"><span>●</span> System Online</div>
 </header>
@@ -73,217 +79,324 @@ button:disabled{opacity:.5;cursor:wait}
 </div>
 
 <section class="card" id="home">
-<div class="head"><div class="head-icon">♙</div><div><h2>Member Access</h2><p class="desc">Masukkan username TikTok untuk memulai.</p></div></div>
+<div class="head">
+<div class="head-icon">♙</div>
+<div>
+<h2>Member Access</h2>
+<p class="desc">Masukkan username TikTok untuk memulai.</p>
+</div>
+</div>
+
 <label>TIKTOK USERNAME</label>
-<input id="username" placeholder="@username">
+<input id="username" placeholder="@username" autocomplete="off">
+
 <button id="startBtn" onclick="start()">Continue →</button>
 <div id="homeStatus" class="status hidden"></div>
 </section>
 
 <section class="card hidden" id="preview">
-<div class="head"><div class="head-icon">✦</div><div><h2>Profile Preview</h2><p class="desc">Periksa identitas sebelum seleksi.</p></div></div>
+<div class="head">
+<div class="head-icon">✦</div>
+<div>
+<h2>Profile Preview</h2>
+<p class="desc">Periksa identitas sebelum seleksi.</p>
+</div>
+</div>
 
 <div class="profile">
 <img id="avatar" class="avatar" src="mascot.webp.jpeg" alt="Avatar">
-<div><h3 id="displayName">TikTok User</h3><p id="handle">@username</p><div class="tag">● PROFILE DETECTED</div></div>
+<div>
+<h3 id="displayName">TikTok User</h3>
+<p id="handle">@username</p>
+<div class="tag">● PROFILE DETECTED</div>
+</div>
 </div>
 
 <div id="apiNote" class="status"></div>
+
 <label>COMMUNITY NAME / CN</label>
 <input id="cn" placeholder="Nama kamu | 𝙁𝙩 𝙓𝙉𝙍">
+
 <label>TIKTOK BIO</label>
 <input id="bio" placeholder="part of xionara community">
+
 <label>SELECTION NOTE</label>
 <select id="reason">
 <option value="">Pilih alasan (opsional)</option>
 <option value="pending">Masih menunggu tanggal ganti nama biar bisa masuk terus</option>
 <option value="other">Alasan lainnya</option>
 </select>
+
 <button onclick="check()">Verify Identity →</button>
 <button class="secondary" onclick="back()">← Back</button>
 </section>
 
 <section class="card hidden" id="result">
 <div class="result-icon" id="resultIcon">✦</div>
-<div class="result-title"><h2 id="resultTitle">Selection Result</h2><p id="resultDesc"></p></div>
+<div class="result-title">
+<h2 id="resultTitle">Selection Result</h2>
+<p id="resultDesc"></p>
+</div>
 <div class="divider"></div>
 <div class="status" id="resultStatus"></div>
-<div id="joinArea" class="hidden"><button onclick="joinGroup()">Enter Community →</button></div>
-<div id="pendingArea" class="hidden"><button onclick="contactAdmin()">Contact Admin →</button></div>
-<div id="failedArea" class="hidden"><button onclick="back()">Check Again</button><button class="secondary" onclick="contactAdmin()">Contact Admin</button></div>
+
+<div id="joinArea" class="hidden">
+<button onclick="joinGroup()">Enter Community →</button>
+</div>
+
+<div id="pendingArea" class="hidden">
+<button onclick="contactAdmin()">Contact Admin →</button>
+</div>
+
+<div id="failedArea" class="hidden">
+<button onclick="back()">Check Again</button>
+<button class="secondary" onclick="contactAdmin()">Contact Admin</button>
+</div>
+
 <button class="secondary" onclick="resetPage()">Return Home</button>
 </section>
 
 <section class="card">
-<div class="head"><div class="head-icon">♧</div><div><h2>Community Support</h2><p class="desc">Official selection administrators.</p></div></div>
-<div class="admins">
-<span class="admin">Raul</span><span class="admin">Zen</span><span class="admin">kayeye</span><span class="admin">Marvel</span><span class="admin">Wanzzy</span><span class="admin">Kyyris</span><span class="admin">Ryuu</span>
+<div class="head">
+<div class="head-icon">♧</div>
+<div>
+<h2>Community Support</h2>
+<p class="desc">Official selection administrators.</p>
 </div>
+</div>
+
+<div class="admins">
+<span class="admin">Raul</span>
+<span class="admin">Zen</span>
+<span class="admin">kayeye</span>
+<span class="admin">Marvel</span>
+<span class="admin">Wanzzy</span>
+<span class="admin">Kyyris</span>
+<span class="admin">Ryuu</span>
+</div>
+
 <button class="secondary" onclick="contactAdmin()">Contact Support ↗</button>
 </section>
 
-<footer class="footer">XIONARA COMMUNITY © 2026<br>DESIGNED FOR THE COMMUNITY</footer>
+<footer class="footer">
+XIONARA COMMUNITY © 2026<br>
+DESIGNED FOR THE COMMUNITY
+</footer>
 </div>
 
 <script>
-/* API CONFIG */
-const API_KEY="uPKSHmFvQIbpQwW82zpOneKy9cDqcfaCJaBa2sFQJFo";
-const BIO_REQUIRED="part of xionara community";
-const CN_REQUIRED="𝙁𝙩 𝙓𝙉𝙍";
-const ADMIN_WA="628578195122";
-const GROUP_LINK="https://chat.whatsapp.com/D56WlsW9WhUIgvPipoQIae?s=cl&p=a&iam=2";
+const BIO_REQUIRED = "part of xionara community";
+const CN_REQUIRED = "𝙁𝙩 𝙓𝙉𝙍";
+const ADMIN_WA = "628578195122";
+const GROUP_LINK = "https://chat.whatsapp.com/D56WlsW9WhUIgvPipoQIae?s=cl&p=a&iam=2";
 
-let profileData=null;
+let profileData = null;
 
 function normalizeText(s){
-return String(s||"").normalize("NFKC")
-.replace(/[\u200B-\u200D\uFEFF]/g,"")
-.replace(/\s+/g," ").trim().toLowerCase();
-}
-function checkCN(s){return normalizeText(s).includes(normalizeText(CN_REQUIRED));}
-function checkBio(s){return normalizeText(s).includes(normalizeText(BIO_REQUIRED));}
-
-async function getTikTokProfile(username){
-const url=new URL("https://www.searchapi.io/api/v1/search");
-url.searchParams.set("engine","tiktok_profile");
-url.searchParams.set("username",username);
-url.searchParams.set("api_key",API_KEY);
-
-const response=await fetch(url.toString());
-const raw=await response.text();
-
-let data;
-try{data=JSON.parse(raw);}
-catch(e){throw new Error("API mengirim response bukan JSON. Cek endpoint atau jaringan.");}
-
-if(!response.ok){
-throw new Error("HTTP "+response.status+": "+(data.error||data.message||raw.slice(0,250)));
+  return String(s || "")
+    .normalize("NFKC")
+    .replace(/[\u200B-\u200D\uFEFF]/g,"")
+    .replace(/\s+/g," ")
+    .trim()
+    .toLowerCase();
 }
 
-if(data.search_metadata && data.search_metadata.status==="Error"){
-throw new Error(data.search_metadata.error||"SearchApi status Error");
+function checkCN(s){
+  return normalizeText(s).includes(normalizeText(CN_REQUIRED));
 }
 
-if(!data.profile){
-throw new Error("Response sukses tetapi objek profile tidak ditemukan. Struktur: "+Object.keys(data).join(", "));
-}
-
-const p=data.profile;
-return{
-username:p.username||username,
-name:p.name||username,
-bio:p.bio||"",
-avatar:p.avatar_hd||p.avatar||""
-};
+function checkBio(s){
+  return normalizeText(s).includes(normalizeText(BIO_REQUIRED));
 }
 
 function show(id){
-["home","preview","result"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+  ["home","preview","result"].forEach(x =>
+    document.getElementById(x).classList.add("hidden")
+  );
+  document.getElementById(id).classList.remove("hidden");
+}
+
+async function getTikTokProfile(username){
+  const response = await fetch(
+    "/api/profile?username=" + encodeURIComponent(username)
+  );
+
+  const raw = await response.text();
+  let data;
+
+  try{
+    data = JSON.parse(raw);
+  }catch{
+    throw new Error("Backend mengirim respons bukan JSON.");
+  }
+
+  if(!response.ok){
+    throw new Error(data.error || "HTTP " + response.status);
+  }
+
+  if(!data.username){
+    throw new Error("Data username tidak ditemukan.");
+  }
+
+  return {
+    username: data.username,
+    name: data.name || data.username,
+    bio: data.bio || "",
+    avatar: data.avatar || ""
+  };
 }
 
 async function start(){
-const username=document.getElementById("username").value.trim().replace(/^@/,"");
-const status=document.getElementById("homeStatus");
-const btn=document.getElementById("startBtn");
+  const username = document.getElementById("username")
+    .value.trim().replace(/^@/,"");
 
-if(!username){
-status.textContent="Masukkan username TikTok terlebih dahulu.";
-status.classList.remove("hidden");
-return;
-}
+  const status = document.getElementById("homeStatus");
+  const btn = document.getElementById("startBtn");
 
-if(API_KEY==="uPKSHmFvQIbpQwW82zpOneKy9cDqcfaCJaBa2sFQJFo"){
-status.innerHTML='<span class="bad">API KEY BELUM DIISI</span>';
-status.classList.remove("hidden");
-return;
-}
+  if(!username){
+    status.textContent = "Masukkan username TikTok terlebih dahulu.";
+    status.classList.remove("hidden");
+    return;
+  }
 
-btn.disabled=true;
-btn.textContent="Connecting...";
-status.classList.remove("hidden");
-status.innerHTML='<div class="loading"></div>Connecting to TikTok API...';
+  btn.disabled = true;
+  btn.textContent = "Connecting...";
+  status.classList.remove("hidden");
+  status.innerHTML = '<div class="loading"></div>Connecting to EulerStream...';
 
-try{
-profileData=await getTikTokProfile(username);
+  try{
+    profileData = await getTikTokProfile(username);
 
-document.getElementById("displayName").textContent=profileData.name;
-document.getElementById("handle").textContent="@"+profileData.username;
-document.getElementById("avatar").src=profileData.avatar||"mascot.webp.jpeg";
-document.getElementById("cn").value=profileData.name;
-document.getElementById("bio").value=profileData.bio;
+    document.getElementById("displayName").textContent =
+      profileData.name;
 
-document.getElementById("apiNote").innerHTML='<span class="good">● PROFILE CONNECTED</span><br>Profil berhasil dimuat. Periksa CN dan bio.';
-show("preview");
+    document.getElementById("handle").textContent =
+      "@" + profileData.username;
 
-}catch(error){
-console.error("SearchApi Error:",error);
-status.innerHTML='<span class="bad">API GAGAL MEMUAT PROFIL</span><br>'+error.message+'<br><br>Jika muncul Failed to fetch, kemungkinan CORS atau jaringan browser.';
-status.classList.remove("hidden");
-}finally{
-btn.disabled=false;
-btn.textContent="Continue →";
-}
+    document.getElementById("avatar").src =
+      profileData.avatar || "mascot.webp.jpeg";
+
+    document.getElementById("cn").value =
+      profileData.name;
+
+    document.getElementById("bio").value =
+      profileData.bio;
+
+    document.getElementById("apiNote").innerHTML =
+      '<span class="good">● PROFILE CONNECTED</span><br>' +
+      'Profil berhasil dimuat dari EulerStream. Periksa CN dan bio.';
+
+    show("preview");
+
+  }catch(error){
+    console.error("EulerStream Error:", error);
+
+    status.innerHTML =
+      '<span class="bad">API GAGAL MEMUAT PROFIL</span><br>' +
+      error.message +
+      '<br><br>Pastikan backend Vercel dan API key sudah dikonfigurasi.';
+
+    status.classList.remove("hidden");
+
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "Continue →";
+  }
 }
 
 function check(){
-const cn=document.getElementById("cn").value;
-const bio=document.getElementById("bio").value;
-const reason=document.getElementById("reason").value;
-const cnValid=checkCN(cn);
-const bioValid=checkBio(bio);
+  const cn = document.getElementById("cn").value;
+  const bio = document.getElementById("bio").value;
+  const reason = document.getElementById("reason").value;
 
-show("result");
-["joinArea","pendingArea","failedArea"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  const cnValid = checkCN(cn);
+  const bioValid = checkBio(bio);
 
-const title=document.getElementById("resultTitle");
-const desc=document.getElementById("resultDesc");
-const status=document.getElementById("resultStatus");
-const icon=document.getElementById("resultIcon");
+  show("result");
 
-if(reason==="pending"){
-title.textContent="Selection Pending";
-desc.textContent="Menunggu konfirmasi admin.";
-icon.textContent="◷";
-status.innerHTML='<span class="pending">● WAITING FOR ADMIN</span><br>Masih menunggu tanggal ganti nama.';
-document.getElementById("pendingArea").classList.remove("hidden");
-return;
+  ["joinArea","pendingArea","failedArea"].forEach(id =>
+    document.getElementById(id).classList.add("hidden")
+  );
+
+  const title = document.getElementById("resultTitle");
+  const desc = document.getElementById("resultDesc");
+  const status = document.getElementById("resultStatus");
+  const icon = document.getElementById("resultIcon");
+
+  if(reason === "pending"){
+    title.textContent = "Selection Pending";
+    desc.textContent = "Menunggu konfirmasi admin.";
+    icon.textContent = "◷";
+
+    status.innerHTML =
+      '<span class="pending">● WAITING FOR ADMIN</span><br>' +
+      'Masih menunggu tanggal ganti nama.';
+
+    document.getElementById("pendingArea").classList.remove("hidden");
+    return;
+  }
+
+  if(cnValid && bioValid){
+    title.textContent = "Identity Verified";
+    desc.textContent = "Kamu memenuhi persyaratan Xionara Community.";
+    icon.textContent = "✓";
+
+    status.innerHTML =
+      '<span class="good">● SELECTION APPROVED</span><br>' +
+      'CN dan bio memenuhi persyaratan.';
+
+    document.getElementById("joinArea").classList.remove("hidden");
+    return;
+  }
+
+  title.textContent = "Verification Failed";
+  desc.textContent = "Beberapa persyaratan belum sesuai.";
+  icon.textContent = "!";
+
+  status.innerHTML =
+    (cnValid
+      ? '<span class="good">● CN VERIFIED</span>'
+      : '<span class="bad">● CN NOT VERIFIED</span><br>' +
+        'CN harus mengandung ' + CN_REQUIRED + '<br><br>') +
+
+    (bioValid
+      ? '<span class="good">● BIO VERIFIED</span>'
+      : '<span class="bad">● BIO NOT VERIFIED</span><br>' +
+        'Bio harus mengandung ' + BIO_REQUIRED);
+
+  document.getElementById("failedArea").classList.remove("hidden");
 }
 
-if(cnValid&&bioValid){
-title.textContent="Identity Verified";
-desc.textContent="Kamu memenuhi persyaratan Xionara Community.";
-icon.textContent="✓";
-status.innerHTML='<span class="good">● SELECTION APPROVED</span><br>CN dan bio memenuhi persyaratan.';
-document.getElementById("joinArea").classList.remove("hidden");
-return;
+function joinGroup(){
+  window.open(GROUP_LINK,"_blank");
 }
 
-title.textContent="Verification Failed";
-desc.textContent="Beberapa persyaratan belum sesuai.";
-icon.textContent="!";
-
-status.innerHTML=
-(cnValid?'<span class="good">● CN VERIFIED</span>':'<span class="bad">● CN NOT VERIFIED</span><br>CN harus mengandung '+CN_REQUIRED+'<br><br>')+
-(bioValid?'<span class="good">● BIO VERIFIED</span>':'<span class="bad">● BIO NOT VERIFIED</span><br>Bio harus mengandung '+BIO_REQUIRED);
-
-document.getElementById("failedArea").classList.remove("hidden");
-}
-
-function joinGroup(){window.open(GROUP_LINK,"_blank");}
 function contactAdmin(){
-const username=document.getElementById("username").value.trim();
-const msg="Halo Admin Xionara, saya ingin bantuan seleksi member.\nUsername TikTok: "+username;
-window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(msg),"_blank");
+  const username = document.getElementById("username").value.trim();
+
+  const msg =
+    "Halo Admin Xionara, saya ingin bantuan seleksi member.\n" +
+    "Username TikTok: " + username;
+
+  window.open(
+    "https://wa.me/" + ADMIN_WA +
+    "?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
 }
-function back(){show("home");}
+
+function back(){
+  show("home");
+}
+
 function resetPage(){
-document.getElementById("username").value="";
-document.getElementById("cn").value="";
-document.getElementById("bio").value="";
-document.getElementById("reason").value="";
-profileData=null;
-show("home");
+  document.getElementById("username").value = "";
+  document.getElementById("cn").value = "";
+  document.getElementById("bio").value = "";
+  document.getElementById("reason").value = "";
+
+  profileData = null;
+  show("home");
 }
 </script>
 </body>
