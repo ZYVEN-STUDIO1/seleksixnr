@@ -3,19 +3,22 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
-  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const API_KEY = process.env.EULERSTREAM_API_KEY;
+  const API_KEY = process.env.SCRAPINGDOG_API_KEY;
   const username = String(req.query.username || "")
     .trim()
     .replace(/^@+/, "");
 
   if (!API_KEY) {
     return res.status(500).json({
-      error: "EULERSTREAM_API_KEY belum diatur di Vercel."
+      error: "SCRAPINGDOG_API_KEY belum diatur di Environment Variables Vercel."
     });
   }
 
@@ -26,102 +29,92 @@ export default async function handler(req, res) {
   }
 
   try {
-    const url =
-      "https://api.eulerstream.com/tiktok/users/" +
-      encodeURIComponent(username) + "/basic";
+    const targetUrl = `https://www.tiktok.com/@${encodeURIComponent(username)}`;
+    const scrapeUrl =
+      "https://api.scrapingdog.com/scrape" +
+      `?api_key=${encodeURIComponent(API_KEY)}` +
+      `&url=${encodeURIComponent(targetUrl)}` +
+      `&dynamic=true`;
 
-    const response = await fetch(url, {
+    const response = await fetch(scrapeUrl, {
       method: "GET",
       headers: {
-        "x-api-key": API_KEY,
-        "Accept": "application/json"
+        Accept: "text/html,application/json"
       }
     });
 
-    const raw = await response.text();
-    let data;
-
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      return res.status(502).json({
-        error: "Respons EulerStream bukan JSON.",
-        detail: raw.slice(0, 250)
-      });
-    }
+    const html = await response.text();
 
     if (!response.ok) {
       return res.status(response.status).json({
-        error: data?.message || data?.error || "EulerStream request gagal.",
-        detail: data
+        error: `Scrapingdog gagal mengambil profil (HTTP ${response.status}).`,
+        detail: html.slice(0, 250)
       });
     }
 
-    const user =
-      data?.data?.user ||
-      data?.userInfo?.user ||
-      data?.user ||
-      data?.data ||
-      {};
+    const match = html.match(
+      /<script[^>]*id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/
+    );
 
-    const stats =
-      data?.data?.stats ||
-      data?.userInfo?.stats ||
-      data?.stats ||
-      user?.stats ||
-      {};
-
-    if (!user || (!user.uniqueId && !user.username && !user.nickname && !user.name)) {
+    if (!match || !match[1]) {
       return res.status(502).json({
-        error: "Profil tidak ditemukan dalam respons API.",
-        response: data
+        error: "Data profil TikTok tidak ditemukan di halaman (akun mungkin privat atau terblokir)."
       });
     }
 
-    const followers =
+    let parsed;
+    try {
+      parsed = JSON.parse(match[1]);
+    } catch {
+      return res.status(502).json({
+        error: "Gagal memparsing data JSON dari halaman TikTok."
+      });
+    }
+
+    const userDetail =
+      parsed?.__DEFAULT_SCOPE__?.["webapp.user-detail"]?.userInfo || {};
+
+    const user = userDetail.user || {};
+    const stats = userDetail.stats || {};
+
+    if (!user.uniqueId && !user.nickname) {
+      return res.status(404).json({
+        error: "Username TikTok tidak ditemukan."
+      });
+    }
+
+    const avatar =
+      user.avatarLarger ||
+      user.avatarMedium ||
+      user.avatarThumb ||
+      "";
+
+    const followers = Number(
       stats.followerCount ??
       stats.followers ??
-      stats.follower_count ??
       user.followerCount ??
-      user.followers ??
-      user.follower_count ??
-      0;
+      0
+    ) || 0;
 
-    const likes =
+    const likes = Number(
       stats.heartCount ??
       stats.heart ??
       stats.likes ??
-      stats.diggCount ??
       user.heartCount ??
-      user.heart ??
-      user.likes ??
-      0;
-
-    const bio =
-      user.signature ??
-      user.bio ??
-      user.bioDescription ??
-      user.bio_description ??
-      data?.data?.signature ??
-      "";
+      0
+    ) || 0;
 
     return res.status(200).json({
-      username: user.uniqueId || user.username || username,
-      name: user.nickname || user.name || username,
-      bio: String(bio || ""),
-      avatar:
-        user.avatarLarger ||
-        user.avatarMedium ||
-        user.avatarThumb ||
-        user.avatar_url ||
-        user.avatar_large_url ||
-        "",
-      followers: Number(followers) || 0,
-      likes: Number(likes) || 0
+      username: user.uniqueId || username,
+      name: user.nickname || user.uniqueId || username,
+      bio: String(user.signature || ""),
+      avatar,
+      followers,
+      likes
     });
   } catch (error) {
     return res.status(500).json({
-      error: "Gagal terhubung ke EulerStream.",
+      error: "Gagal memproses permintaan profil TikTok.",
       detail: error?.message || String(error)
     });
   }
