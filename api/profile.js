@@ -58,6 +58,11 @@ export default async function handler(req, res) {
     }
 
     const user = data?.data?.user || data?.user || data?.data;
+    const stats =
+      data?.data?.stats ||
+      data?.stats ||
+      user?.stats ||
+      {};
 
     if (!user || typeof user !== "object") {
       return res.status(502).json({
@@ -65,6 +70,28 @@ export default async function handler(req, res) {
         response: data
       });
     }
+
+    const followers =
+      stats.followerCount ??
+      stats.followers ??
+      user.followerCount ??
+      user.followers ??
+      0;
+
+    const likes =
+      stats.heartCount ??
+      stats.heart ??
+      stats.likes ??
+      user.heartCount ??
+      user.likes ??
+      0;
+
+    const following =
+      stats.followingCount ??
+      stats.following ??
+      user.followingCount ??
+      user.following ??
+      0;
 
     return res.status(200).json({
       username: user.uniqueId || user.username || username,
@@ -81,7 +108,10 @@ export default async function handler(req, res) {
         user.avatarThumb ||
         user.avatar_url ||
         user.avatar_large_url ||
-        ""
+        "",
+      followers: Number(followers) || 0,
+      likes: Number(likes) || 0,
+      following: Number(following) || 0
     });
   } catch (error) {
     return res.status(500).json({
@@ -89,4 +119,4 @@ export default async function handler(req, res) {
       detail: error?.message || String(error)
     });
   }
-}
+      }
