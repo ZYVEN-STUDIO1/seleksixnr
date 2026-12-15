@@ -57,14 +57,21 @@ export default async function handler(req, res) {
       });
     }
 
-    const user = data?.data?.user || data?.user || data?.data;
+    const user =
+      data?.data?.user ||
+      data?.userInfo?.user ||
+      data?.user ||
+      data?.data ||
+      {};
+
     const stats =
       data?.data?.stats ||
+      data?.userInfo?.stats ||
       data?.stats ||
       user?.stats ||
       {};
 
-    if (!user || typeof user !== "object") {
+    if (!user || (!user.uniqueId && !user.username && !user.nickname && !user.name)) {
       return res.status(502).json({
         error: "Profil tidak ditemukan dalam respons API.",
         response: data
@@ -74,34 +81,34 @@ export default async function handler(req, res) {
     const followers =
       stats.followerCount ??
       stats.followers ??
+      stats.follower_count ??
       user.followerCount ??
       user.followers ??
+      user.follower_count ??
       0;
 
     const likes =
       stats.heartCount ??
       stats.heart ??
       stats.likes ??
+      stats.diggCount ??
       user.heartCount ??
+      user.heart ??
       user.likes ??
       0;
 
-    const following =
-      stats.followingCount ??
-      stats.following ??
-      user.followingCount ??
-      user.following ??
-      0;
+    const bio =
+      user.signature ??
+      user.bio ??
+      user.bioDescription ??
+      user.bio_description ??
+      data?.data?.signature ??
+      "";
 
     return res.status(200).json({
       username: user.uniqueId || user.username || username,
       name: user.nickname || user.name || username,
-      bio:
-        user.signature ||
-        user.bio ||
-        user.bioDescription ||
-        user.bio_description ||
-        "",
+      bio: String(bio || ""),
       avatar:
         user.avatarLarger ||
         user.avatarMedium ||
@@ -110,8 +117,7 @@ export default async function handler(req, res) {
         user.avatar_large_url ||
         "",
       followers: Number(followers) || 0,
-      likes: Number(likes) || 0,
-      following: Number(following) || 0
+      likes: Number(likes) || 0
     });
   } catch (error) {
     return res.status(500).json({
@@ -119,4 +125,4 @@ export default async function handler(req, res) {
       detail: error?.message || String(error)
     });
   }
-      }
+}
