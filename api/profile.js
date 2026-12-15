@@ -1,4 +1,3 @@
-
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
@@ -12,7 +11,7 @@ export default async function handler(req, res) {
   const API_KEY = process.env.EULERSTREAM_API_KEY;
   const username = String(req.query.username || "")
     .trim()
-    .replace(/^@/, "");
+    .replace(/^@+/, "");
 
   if (!API_KEY) {
     return res.status(500).json({
@@ -53,15 +52,14 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       return res.status(response.status).json({
-        error: data.message || data.error ||
-          "EulerStream request gagal.",
+        error: data?.message || data?.error || "EulerStream request gagal.",
         detail: data
       });
     }
 
-    const user = data?.data?.user || data?.user;
+    const user = data?.data?.user || data?.user || data?.data;
 
-    if (!user) {
+    if (!user || typeof user !== "object") {
       return res.status(502).json({
         error: "Profil tidak ditemukan dalam respons API.",
         response: data
@@ -71,17 +69,24 @@ export default async function handler(req, res) {
     return res.status(200).json({
       username: user.uniqueId || user.username || username,
       name: user.nickname || user.name || username,
-      bio: user.signature || user.bio || user.bioDescription ||
-        user.bio_description || "",
-      avatar: user.avatarLarger || user.avatarMedium ||
-        user.avatarThumb || user.avatar_url ||
-        user.avatar_large_url || ""
+      bio:
+        user.signature ||
+        user.bio ||
+        user.bioDescription ||
+        user.bio_description ||
+        "",
+      avatar:
+        user.avatarLarger ||
+        user.avatarMedium ||
+        user.avatarThumb ||
+        user.avatar_url ||
+        user.avatar_large_url ||
+        ""
     });
-
   } catch (error) {
     return res.status(500).json({
       error: "Gagal terhubung ke EulerStream.",
-      detail: error.message
+      detail: error?.message || String(error)
     });
   }
 }
